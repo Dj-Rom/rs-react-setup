@@ -1,0 +1,124 @@
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.weather-loader {
+  position: relative;
+  width: 120px;
+  height: 100px;
+  margin-bottom: 20px;
+}
+
+.sun {
+  position: absolute;
+  top: 5px;
+  left: 30px;
+  width: 55px;
+  height: 55px;
+  animation: sun-rotate 8s linear infinite;
+}
+
+.sun-core {
+  position: absolute;
+  inset: 12px;
+  background: #fbbf24;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+}
+
+.sun-rays {
+  position: absolute;
+  inset: 0;
+  border: 5px dashed #fbbf24;
+  border-radius: 50%;
+}
+
+.cloud {
+  position: absolute;
+  width: 55px;
+  height: 20px;
+  background: #93c5fd;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.15);
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 25px;
+  height: 25px;
+  top: -12px;
+  left: 10px;
+}
+
+.cloud::after {
+  width: 32px;
+  height: 32px;
+  top: -18px;
+  right: 5px;
+}
+
+.cloud-one {
+  bottom: 20px;
+  left: 5px;
+  animation: cloud-move 2s ease-in-out infinite alternate;
+}
+
+.cloud-two {
+  bottom: 5px;
+  right: 0;
+  transform: scale(0.7);
+  opacity: 0.7;
+  animation: cloud-move 2s ease-in-out infinite alternate-reverse;
+}
+
+.loader-container h3 {
+  margin: 10px 0 5px;
+  color: #1e293b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.loader-container p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+@keyframes sun-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cloud-move {
+  from {
+    translate: -5px 0;
+  }
+
+  to {
+    translate: 8px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun,
+  .cloud {
+    animation: none;
+  }
+}
