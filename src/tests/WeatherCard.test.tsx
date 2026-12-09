@@ -5,7 +5,7 @@ import type { WeatherResponse } from '../types/weather';
 
 const makeWeather = (current: Partial<WeatherResponse['current']> = {}): WeatherResponse =>
   ({
-    id: 1,
+    id: '1',
     city: 'Poznan',
     country: 'Poland',
     latitude: 52.4,

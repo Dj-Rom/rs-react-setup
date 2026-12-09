@@ -8,7 +8,7 @@ const FETCHED_AT = new Date('2026-12-09T10:30:00').getTime();
 const time = new Date(FETCHED_AT).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
 const make = (over: Partial<SavedLocation> = {}): SavedLocation => ({
-  id: 1,
+  id: '1',
   name: 'Minsk',
   latitude: 53.9,
   longitude: 27.56,
@@ -44,7 +44,7 @@ describe('SavedLocations: list', () => {
   });
 
   it('renders one item per location with name and unit badge', () => {
-    setup([make(), make({ id: 2, name: 'Poznan', units: 'imperial' })]);
+    setup([make(), make({ id: '2', name: 'Poznan', units: 'imperial' })]);
 
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(screen.getByText('2 cities')).toBeInTheDocument();
@@ -137,7 +137,7 @@ describe('SavedLocations: actions', () => {
 
   it('targets the right city when there are several', async () => {
     const user = userEvent.setup();
-    const poznan = make({ id: 2, name: 'Poznan' });
+    const poznan = make({ id: '2', name: 'Poznan' });
     const { onRemove } = setup([make(), poznan]);
 
     await user.click(screen.getByRole('button', { name: 'Remove Poznan' }));
@@ -148,7 +148,7 @@ describe('SavedLocations: actions', () => {
 
   it('disables only the refresh button of a loading city', async () => {
     const user = userEvent.setup();
-    const { onRefetch } = setup([make({ status: 'loading' }), make({ id: 2, name: 'Poznan' })]);
+    const { onRefetch } = setup([make({ status: 'loading' }), make({ id: '2', name: 'Poznan' })]);
 
     const loadingRefresh = screen.getByRole('button', { name: 'Refresh weather for Minsk' });
     expect(loadingRefresh).toBeDisabled();

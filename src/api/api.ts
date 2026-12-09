@@ -43,7 +43,7 @@ export async function fetchWeather(
 
   const forecast = await fetchForecast(place.latitude, place.longitude, units, signal);
   return {
-    id: place.id,
+    id: String(place.id),
     city: place.name,
     country: place.country ?? '',
     latitude: place.latitude,

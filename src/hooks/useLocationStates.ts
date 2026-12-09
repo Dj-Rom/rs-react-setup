@@ -18,7 +18,7 @@ const toStored = (list: SavedLocation[]) =>
 const revive = (raw: unknown): SavedLocation[] =>
   Array.isArray(raw)
     ? raw
-        .filter((x) => typeof x?.id === 'number' && typeof x?.name === 'string')
+        .filter((x) => typeof x?.id === 'string' && typeof x?.name === 'string')
         .map((x) => ({ ...x, status: 'idle' }) as SavedLocation)
     : [];
 
@@ -27,10 +27,10 @@ export function useLocations() {
     serialize: toStored,
     deserialize: revive,
   });
-  const controllers = useRef(new Map<number, AbortController>());
+  const controllers = useRef(new Map<string, AbortController>());
 
   const patch = useCallback(
-    (id: number, changes: Partial<SavedLocation>) =>
+    (id: string, changes: Partial<SavedLocation>) =>
       setLocations((prev) => prev.map((l) => (l.id === id ? { ...l, ...changes } : l))),
     [setLocations],
   );
@@ -42,7 +42,7 @@ export function useLocations() {
         : [...prev, loc],
     );
 
-  const remove = (id: number) => setLocations((prev) => prev.filter((l) => l.id !== id));
+  const remove = (id: string) => setLocations((prev) => prev.filter((l) => l.id !== id));
 
   const refetch = (loc: SavedLocation) => patch(loc.id, { status: 'loading', error: undefined });
 

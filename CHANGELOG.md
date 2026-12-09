@@ -207,3 +207,16 @@
 - **Decision & justification:** Implemented the previously logged Vitest mocks choice; one-line justifications for Vitest mocks, Error Boundary (1A + 2A), and the `useLocalStorage` custom-hook boundary remain owed.
 - **Concepts explained:** Why `ReturnType<typeof vi.spyOn>` loses argument types on generic `vi.spyOn` (fixable via `MockInstance<typeof console.error>`), and why `(boundaryCall?.[1] as Error).message` triggers `no-unsafe-optional-chaining` (safe access via `?.message`).
 - **TODO:** Optionally record remaining one-line justifications in `CHANGELOG.md`, push branch `functional-components_Dj-Rom`, deploy the app, and open a PR into `functional-components` with the live link.
+
+## 2026-12-09 — Aligned `SavedLocation.id` to `string` & final verification
+
+- **Did:** Student aligned `SavedLocation.id` and `WeatherResponse.id` to `string` (`String(place.id)` in `src/api/api.ts`, `Map<string, AbortController>` and `typeof x?.id === 'string'` in `src/hooks/useLocationStates.ts`, and updated test fixtures in `src/tests/`). Verified `tsc` (0 errors), `oxlint` (0 errors), `oxfmt`, `pnpm coverage` (11 files, 155/155 tests passing; 99.01% statements, 96.63% branches, 100% functions, 100% lines), `pnpm build`, and `pnpm verify:harness`.
+- **Options considered:** Final reconciliation of all task decision points before commit and push.
+- **Decision & justification:**
+  - `useState` vs `useReducer`: Student chose `useState` (justified in earlier entry).
+  - `useEffect` fetching & cleanup: Student chose `AbortController` + single `useEffect` in `useLocations` (justified in earlier entry).
+  - Custom-hook boundary (`useLocalStorage`): Declined by student — extracted generic `useLocalStorage<T>`, justification still owed.
+  - Error Boundary design: Declined by student — chose 1A (wrap whole app) + 2A (in-place `"Try again"` reset), justification still owed.
+  - Testing strategy: Declined by student — chose Vitest mocks, justification still owed.
+- **Concepts explained:** Why changing `SavedLocation.id` from `number` to `string` flipped `{ id: 'x', name: 'Bad' }` from invalid to valid in `revive` tests (fixed to numeric invalid `id`).
+- **TODO:** Deploy to Netlify (`pnpm build` → `dist`) and open a Pull Request from `functional-components_Dj-Rom` into `functional-components` with the live URL.

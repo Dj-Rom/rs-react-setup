@@ -10,7 +10,7 @@ const fetchMock = vi.mocked(fetchForecast);
 const KEY = 'weather-locations';
 
 const minsk: SavedLocation = {
-  id: 1,
+  id: '1',
   name: 'Minsk',
   latitude: 53.9,
   longitude: 27.56,
@@ -18,7 +18,7 @@ const minsk: SavedLocation = {
   status: 'idle',
 };
 const poznan: SavedLocation = {
-  id: 2,
+  id: '2',
   name: 'Poznan',
   latitude: 52.4,
   longitude: 16.93,
@@ -42,7 +42,7 @@ function deferred<T>() {
 }
 
 const stored = () => JSON.parse(localStorage.getItem(KEY) ?? 'null');
-const byId = (list: SavedLocation[], id: number) => list.find((l) => l.id === id);
+const byId = (list: SavedLocation[], id: string) => list.find((l) => l.id === id);
 
 beforeEach(() => {
   localStorage.clear();
@@ -69,9 +69,9 @@ describe('useLocations: storage', () => {
   });
 
   it('drops invalid entries and non-array data', () => {
-    localStorage.setItem(KEY, JSON.stringify([minsk, { id: 'x', name: 'Bad' }, null, { id: 3 }]));
+    localStorage.setItem(KEY, JSON.stringify([minsk, { id: 123, name: 'Bad' }, null, { id: 3 }]));
     const first = renderHook(() => useLocations());
-    expect(first.result.current.locations.map((l) => l.id)).toEqual([1]);
+    expect(first.result.current.locations.map((l) => l.id)).toEqual(['1']);
 
     first.unmount();
     localStorage.setItem(KEY, JSON.stringify({ not: 'an array' }));
@@ -86,7 +86,7 @@ describe('useLocations: storage', () => {
     await waitFor(() => expect(stored()).toHaveLength(1));
     expect(stored()[0]).not.toHaveProperty('status');
     expect(stored()[0]).not.toHaveProperty('error');
-    expect(stored()[0]).toMatchObject({ id: 1, name: 'Minsk', units: 'metric' });
+    expect(stored()[0]).toMatchObject({ id: '1', name: 'Minsk', units: 'metric' });
   });
 });
 
@@ -125,9 +125,9 @@ describe('useLocations: add / remove', () => {
       result.current.add(poznan);
     });
 
-    act(() => result.current.remove(1));
+    act(() => result.current.remove('1'));
 
-    expect(result.current.locations.map((l) => l.id)).toEqual([2]);
+    expect(result.current.locations.map((l) => l.id)).toEqual(['2']);
   });
 });
 
@@ -140,7 +140,7 @@ describe('useLocations: refetch', () => {
 
     act(() => result.current.refetch(poznan));
 
-    expect(byId(result.current.locations, 2)?.status).toBe('loading');
+    expect(byId(result.current.locations, '2')?.status).toBe('loading');
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     // кэш всегда в °C, даже если у города units: imperial
     expect(fetchMock).toHaveBeenCalledWith(52.4, 16.93, 'metric', expect.any(AbortSignal));
@@ -154,8 +154,8 @@ describe('useLocations: refetch', () => {
 
     act(() => result.current.refetch(minsk));
 
-    await waitFor(() => expect(byId(result.current.locations, 1)?.status).toBe('success'));
-    const weather = byId(result.current.locations, 1)?.weather;
+    await waitFor(() => expect(byId(result.current.locations, '1')?.status).toBe('success'));
+    const weather = byId(result.current.locations, '1')?.weather;
     expect(weather).toMatchObject({ tempC: 7.5, code: 61 });
     expect(weather?.fetchedAt).toBeGreaterThanOrEqual(before);
   });
@@ -170,8 +170,8 @@ describe('useLocations: refetch', () => {
 
     act(() => result.current.refetch(minsk));
 
-    await waitFor(() => expect(byId(result.current.locations, 1)?.status).toBe('error'));
-    expect(byId(result.current.locations, 1)).toMatchObject({
+    await waitFor(() => expect(byId(result.current.locations, '1')?.status).toBe('error'));
+    expect(byId(result.current.locations, '1')).toMatchObject({
       error: 'Failed to fetch weather data',
       weather: { tempC: 3, code: 2, fetchedAt: 50 },
     });
@@ -185,7 +185,7 @@ describe('useLocations: refetch', () => {
     act(() => result.current.refetch(minsk));
 
     await waitFor(() =>
-      expect(byId(result.current.locations, 1)?.error).toBe('Something went wrong'),
+      expect(byId(result.current.locations, '1')?.error).toBe('Something went wrong'),
     );
   });
 
@@ -194,13 +194,13 @@ describe('useLocations: refetch', () => {
     const { result } = renderHook(() => useLocations());
     act(() => result.current.add(minsk));
     act(() => result.current.refetch(minsk));
-    await waitFor(() => expect(byId(result.current.locations, 1)?.status).toBe('error'));
+    await waitFor(() => expect(byId(result.current.locations, '1')?.status).toBe('error'));
 
     const d = deferred<ReturnType<typeof forecast>>();
     fetchMock.mockReturnValueOnce(d.promise);
     act(() => result.current.refetch(minsk));
 
-    expect(byId(result.current.locations, 1)).toMatchObject({
+    expect(byId(result.current.locations, '1')).toMatchObject({
       status: 'loading',
       error: undefined,
     });
@@ -241,11 +241,11 @@ describe('useLocations: refetch', () => {
       b.resolve(forecast(2, 2));
     });
     await waitFor(() => {
-      expect(byId(result.current.locations, 1)?.status).toBe('success');
-      expect(byId(result.current.locations, 2)?.status).toBe('success');
+      expect(byId(result.current.locations, '1')?.status).toBe('success');
+      expect(byId(result.current.locations, '2')?.status).toBe('success');
     });
-    expect(byId(result.current.locations, 1)?.weather?.tempC).toBe(1);
-    expect(byId(result.current.locations, 2)?.weather?.tempC).toBe(2);
+    expect(byId(result.current.locations, '1')?.weather?.tempC).toBe(1);
+    expect(byId(result.current.locations, '2')?.weather?.tempC).toBe(2);
   });
 });
 
@@ -259,7 +259,7 @@ describe('useLocations: cancellation', () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     const signal = fetchMock.mock.calls[0][3] as AbortSignal;
 
-    act(() => result.current.remove(1));
+    act(() => result.current.remove('1'));
 
     expect(signal.aborted).toBe(true);
     await act(async () => d.resolve(forecast(9, 9)));
@@ -288,7 +288,7 @@ describe('useLocations: cancellation', () => {
     act(() => result.current.refetch(minsk));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
 
-    act(() => result.current.remove(1));
+    act(() => result.current.remove('1'));
     await act(async () => d.reject(new Error('aborted')));
 
     expect(result.current.locations).toEqual([]);

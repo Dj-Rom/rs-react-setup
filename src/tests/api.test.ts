@@ -102,7 +102,7 @@ describe('fetchWeather', () => {
     const result = await fetchWeather('Poznan', 'metric');
 
     expect(result).toEqual({
-      id: 3088171,
+      id: '3088171',
       city: 'Poznan',
       country: 'Poland',
       latitude: 52.40692,

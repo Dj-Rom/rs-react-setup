@@ -12,7 +12,7 @@ export interface GeocodingResponse {
 }
 
 export interface SavedLocation {
-  id: number;
+  id: string;
   name: string;
   latitude: number;
   longitude: number;
@@ -27,7 +27,7 @@ export type RequestStatus = 'idle' | 'loading' | 'success' | 'error';
 export interface WeatherResponse {
   city: string;
   country: string;
-  id: number;
+  id: string;
   latitude: number;
   longitude: number;
   timezone: string;
