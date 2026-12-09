@@ -1,0 +1,31 @@
+.error-boundary {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 24px;
+  border: 1px solid #f3c4c4;
+  border-radius: 16px;
+  background: #fde8e8;
+  color: #b83232;
+  text-align: center;
+}
+
+.error-boundary h2 {
+  margin: 0 0 8px;
+}
+
+.error-boundary button,
+.error-test-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #4779d8;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error-test-button {
+  display: block;
+  margin: 0 auto 30px;
+  background: #d64545;
+}

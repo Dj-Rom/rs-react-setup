@@ -1,0 +1,140 @@
+.search-section {
+  width: 100%;
+  max-width: 900px;
+  margin: 40px auto 30px;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.search-heading {
+  margin-bottom: 25px;
+}
+
+.search-heading h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 30px;
+  font-weight: 750;
+}
+
+.search-heading p {
+  margin: 8px 0 0;
+  color: #8992a5;
+  font-size: 14px;
+}
+
+.search-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  height: 48px;
+  background: #f5f7fb;
+  border: 1px solid #e8ecf3;
+  border-radius: 12px;
+  transition: border 0.2s ease;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: #5b8def;
+}
+
+.search-icon {
+  margin-right: 10px;
+  color: #8992a5;
+  font-size: 25px;
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #172033;
+  font-size: 14px;
+}
+
+.search-input-wrapper input::placeholder {
+  color: #a4adbc;
+}
+
+.clear-search {
+  border: none;
+  background: transparent;
+  color: #8992a5;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.search-button {
+  height: 48px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 12px;
+  background: #4779d8;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.search-button:hover {
+  background: #3566c2;
+  transform: translateY(-1px);
+}
+
+.unit-select {
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid #e8ecf3;
+  border-radius: 12px;
+  outline: none;
+  background: #ffffff;
+  color: #172033;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.unit-select:focus {
+  border-color: #5b8def;
+}
+
+@media (max-width: 600px) {
+  .search-section {
+    padding: 20px;
+    margin: 20px auto;
+  }
+
+  .search-heading h1 {
+    font-size: 24px;
+  }
+
+  .search-controls {
+    flex-wrap: wrap;
+  }
+
+  .search-input-wrapper {
+    flex-basis: 100%;
+  }
+
+  .search-button {
+    flex: 1;
+  }
+
+  .unit-select {
+    flex: 1;
+  }
+}

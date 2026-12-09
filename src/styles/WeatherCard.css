@@ -1,0 +1,175 @@
+.weather-card {
+  width: 100%;
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 30px;
+  background: linear-gradient(135deg, #ffffff, #eef5ff);
+  border: 1px solid #e1eaf5;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(30, 64, 120, 0.08);
+  color: #1e293b;
+  box-sizing: border-box;
+}
+
+.weather-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.weather-card-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.weather-time {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.day-status {
+  padding: 8px 12px;
+  background: #e0edff;
+  border-radius: 20px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.weather-main {
+  text-align: center;
+  padding: 25px 0 30px;
+}
+
+.temperature {
+  font-size: 76px;
+  font-weight: 700;
+  letter-spacing: -4px;
+  color: #2563eb;
+  line-height: 1.1;
+}
+
+.weather-main p {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.weather-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 12px;
+  background: #ffffff;
+  border: 1px solid #e8eef7;
+  border-radius: 16px;
+}
+
+.detail-icon {
+  font-size: 25px;
+}
+
+.detail-label {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.detail-value {
+  margin: 0;
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.weather-wind {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 15px;
+  background: #e8f1ff;
+  border-radius: 14px;
+}
+
+.weather-wind p {
+  margin: 0;
+  color: #475569;
+}
+
+.weather-wind strong {
+  color: #1e293b;
+}
+
+@media (max-width: 550px) {
+  .weather-card {
+    padding: 20px;
+  }
+
+  .weather-card-header h2 {
+    font-size: 19px;
+  }
+
+  .temperature {
+    font-size: 62px;
+  }
+
+  .weather-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .weather-detail {
+    padding: 12px 9px;
+    gap: 8px;
+  }
+
+  .detail-icon {
+    font-size: 21px;
+  }
+}
+
+.weather-card.weather-card--compact {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.weather-card--compact .weather-details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weather-card--compact .weather-detail {
+  padding: 8px;
+  gap: 8px;
+}
+
+.weather-card--compact .detail-icon {
+  font-size: 20px;
+}
+
+.weather-card--compact .detail-value {
+  font-size: 14px;
+}
+
+.weather-card--compact .weather-wind {
+  margin-top: 10px;
+  padding: 10px;
+}
