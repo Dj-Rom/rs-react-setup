@@ -183,3 +183,27 @@
 - **Decision & justification:** Implemented the previously logged 1A + 2A Error Boundary design (one-line justification for 1A + 2A still owed); Feature 8 testing strategy decision awaiting student's choice and justification.
 - **Concepts explained:** Verified render-time error trigger inside a functional child component and clean remount recovery on `"Try again"`.
 - **TODO:** Record student's one-line justifications for Error Boundary (1A + 2A) and Feature 8 testing strategy; write Vitest + RTL unit tests meeting ≥80% statement coverage (≥50% branch/function/line); run `pnpm format:fix`, commit, push, and deploy.
+
+## 2026-12-09 — Feature 8 decision: Testing strategy (Vitest mocks)
+
+- **Did:** Recorded the student's choice of Vitest mocks for network mocking in Feature 8 and outlined a behavior-focused test plan targeting the coverage thresholds in `vite.config.ts` (statements ≥80%, lines ≥80%, branches ≥50%, functions ≥50%).
+- **Options considered:** Network mocking via (A) Vitest mocks (`vi.spyOn(globalThis, 'fetch')` / `vi.mock`) vs (B) MSW (Mock Service Worker); criteria: testing user-visible behavior (RTL + `userEvent`) vs implementation details, zero real network calls, covering utils, API, custom hooks, components, and Error Boundary. Reading: `docs/README.md` → Vitest & React Testing Library links.
+- **Decision & justification:** Declined by student — chose Vitest mocks without giving a reason yet. Justification still owed.
+- **Concepts explained:** Clarified that Vitest is the test runner used for unit, hook (`renderHook`), and component/integration (RTL + `userEvent`) tests, while Vitest mocks vs MSW only determines how `fetch` is intercepted; noted `console.error` spying for Error Boundary tests and `localStorage.clear()` in `beforeEach`.
+- **TODO:** Student to provide one-line justification for Vitest mocks (and Error Boundary 1A + 2A), fix the starter heading in `src/App.test.tsx`, write unit/component/hook tests, verify `pnpm coverage` passes thresholds, then commit, push, and deploy.
+
+## 2026-12-09 — Unit tests & coverage check (6 suites, 82 tests passing)
+
+- **Did:** Student added 6 Vitest + RTL test suites (`src/tests/api.test.ts`, `useLocalStorage.test.ts`, `useLocationStates.test.ts`, `SearchBar.test.tsx`, `WeatherCard.test.tsx`, `SavedLocations.test.tsx` — 82 tests total, all passing with Vitest mocks). Ran `tsc` (0 errors), `oxlint` (0 errors), and `vitest --coverage`: 88.81% statements, 76.74% branches, 97.82% functions, 92.03% lines across the passing suites (`api.ts`, `SearchBar`, `WeatherCard`, `SavedLocations`, `useLocalStorage`, `useLocationStates` at 100% statements/lines). Only starter `src/App.test.tsx` still fails on the old heading text.
+- **Options considered:** Completing Feature 8 by updating `src/App.test.tsx` (covering `App` + `Loader`) and adding `ErrorBoundary` / `ErrorTestButton` tests (plus optional `utils` tests for `weatherCode.ts` / `temperature.ts`).
+- **Decision & justification:** Continuing with previously logged Vitest mocks choice (one-line justification for Vitest mocks and Error Boundary 1A + 2A still owed).
+- **Concepts explained:** Why `pnpm coverage` skips printing the table when `App.test.tsx` fails, and which remaining files (`App.tsx`, `Loader.tsx`, `ErrorBoundary.tsx`, `ErrorTestButton.tsx`, `weatherCode.ts`) still need test coverage.
+- **TODO:** Fix/expand `src/App.test.tsx` and add `ErrorBoundary` + `ErrorTestButton` tests; verify full `pnpm coverage` exits 0; record remaining justifications in `CHANGELOG.md`; run `pnpm format:fix`, commit, push, and deploy.
+
+## 2026-12-09 — Completed Feature 8 (Full Vitest + RTL test suite & coverage)
+
+- **Did:** Student added tests for `App` (`src/App.test.tsx`), `ErrorBoundary` (`src/tests/ErrorBoundary.test.tsx`), `ErrorTestButton` (`src/tests/ErrorTestButton.test.tsx`), `Loader` (`src/tests/Loader.test.tsx`), and `weatherIcon` (`src/tests/weatherIcon.test.ts`), alongside the existing 6 test suites (11 test files, 155 tests total — all passing with Vitest mocks and zero real network calls). Fixed one `eslint(no-unsafe-optional-chaining)` lint error on line 78 of `src/tests/ErrorBoundary.test.tsx`. Verified `pnpm coverage` (99.01% statements, 96.63% branches, 100% functions, 100% lines), `tsc` (0 errors), `oxlint` (0 errors), `oxfmt`, `pnpm verify:harness`, and `pnpm build`.
+- **Options considered:** Testing strategy using Vitest mocks (`vi.spyOn(globalThis, 'fetch')` / `vi.mock`) vs MSW (Mock Service Worker), asserting user-visible behavior via RTL + `userEvent`.
+- **Decision & justification:** Implemented the previously logged Vitest mocks choice; one-line justifications for Vitest mocks, Error Boundary (1A + 2A), and the `useLocalStorage` custom-hook boundary remain owed.
+- **Concepts explained:** Why `ReturnType<typeof vi.spyOn>` loses argument types on generic `vi.spyOn` (fixable via `MockInstance<typeof console.error>`), and why `(boundaryCall?.[1] as Error).message` triggers `no-unsafe-optional-chaining` (safe access via `?.message`).
+- **TODO:** Optionally record remaining one-line justifications in `CHANGELOG.md`, push branch `functional-components_Dj-Rom`, deploy the app, and open a PR into `functional-components` with the live link.
