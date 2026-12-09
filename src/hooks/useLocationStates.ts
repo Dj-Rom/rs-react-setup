@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef } from 'react';
 import { fetchForecast } from '../api/api';
 import type { SavedLocation } from '../types/weather';
 import { useLocalStorage } from './useLocalStorage';
@@ -26,9 +27,13 @@ export function useLocations() {
     serialize: toStored,
     deserialize: revive,
   });
+  const controllers = useRef(new Map<number, AbortController>());
 
-  const patch = (id: number, changes: Partial<SavedLocation>) =>
-    setLocations((prev) => prev.map((l) => (l.id === id ? { ...l, ...changes } : l)));
+  const patch = useCallback(
+    (id: number, changes: Partial<SavedLocation>) =>
+      setLocations((prev) => prev.map((l) => (l.id === id ? { ...l, ...changes } : l))),
+    [setLocations],
+  );
 
   const add = (loc: SavedLocation) =>
     setLocations((prev) =>
@@ -39,30 +44,60 @@ export function useLocations() {
 
   const remove = (id: number) => setLocations((prev) => prev.filter((l) => l.id !== id));
 
-  const refetch = async (loc: SavedLocation) => {
-    patch(loc.id, { status: 'loading', error: undefined });
-    try {
-      const { current } = await fetchForecast(
-        loc.latitude,
-        loc.longitude,
-        'metric',
-        AbortSignal.timeout(10000),
-      );
-      patch(loc.id, {
-        status: 'success',
-        weather: {
-          tempC: current.temperature_2m,
-          code: current.weather_code,
-          fetchedAt: Date.now(),
-        },
-      });
-    } catch (e) {
-      patch(loc.id, {
-        status: 'error',
-        error: e instanceof Error ? e.message : 'Something went wrong',
-      });
+  const refetch = (loc: SavedLocation) => patch(loc.id, { status: 'loading', error: undefined });
+
+  useEffect(() => {
+    const map = controllers.current;
+
+    const ids = new Set(locations.map((l) => l.id));
+    for (const [id, controller] of map) {
+      if (!ids.has(id)) {
+        controller.abort();
+        map.delete(id);
+      }
     }
-  };
+
+    for (const loc of locations) {
+      if (loc.status !== 'loading' || map.has(loc.id)) continue;
+
+      const controller = new AbortController();
+      map.set(loc.id, controller);
+      const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]);
+
+      const run = async () => {
+        try {
+          const { current } = await fetchForecast(loc.latitude, loc.longitude, 'metric', signal);
+          if (controller.signal.aborted) return;
+          patch(loc.id, {
+            status: 'success',
+            weather: {
+              tempC: current.temperature_2m,
+              code: current.weather_code,
+              fetchedAt: Date.now(),
+            },
+          });
+        } catch (e) {
+          if (controller.signal.aborted) return;
+
+          patch(loc.id, {
+            status: 'error',
+            error: e instanceof Error ? e.message : 'Something went wrong',
+          });
+        } finally {
+          if (map.get(loc.id) === controller) map.delete(loc.id);
+        }
+      };
+      void run();
+    }
+  }, [locations, patch]);
+
+  useEffect(() => {
+    const map = controllers.current;
+    return () => {
+      for (const controller of map.values()) controller.abort();
+      map.clear();
+    };
+  }, []);
 
   return { locations, add, remove, refetch };
 }

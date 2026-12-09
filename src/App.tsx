@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { fetchWeather } from './api/api';
 import { SearchBar } from './components/searchBar/SearchBar';
 import { SavedLocations } from './components/savedLocations/SavedLocations';
@@ -8,6 +8,12 @@ import type { Units, WeatherResponse } from './types/weather';
 import { toCelsius } from './utils/temperature';
 import { useLocations } from './hooks/useLocationStates';
 
+interface WeatherRequest {
+  city: string;
+  units: Units;
+  seq: number;
+}
+
 export function App() {
   const { locations, add, remove, refetch } = useLocations();
   const [unit, setUnit] = useState<Units>('metric');
@@ -15,23 +21,40 @@ export function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [weather, setWeather] = useState<WeatherResponse | null>(null);
+  const [request, setRequest] = useState<WeatherRequest | null>(null);
 
   const isSaved = weather !== null && locations.some((l) => l.id === weather.id);
 
-  const loadWeather = async (cityName: string, units: Units, signal?: AbortSignal) => {
-    const query = cityName.trim();
+  const startRequest = (city: string, units: Units) => {
+    const query = city.trim();
     if (!query) return;
     setError(null);
     setLoading(true);
-    try {
-      setWeather(await fetchWeather(query, units, signal));
-      setWeatherUnit(units);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong');
-    } finally {
-      setLoading(false);
-    }
+    setRequest((prev) => ({ city: query, units, seq: (prev?.seq ?? 0) + 1 }));
   };
+
+  useEffect(() => {
+    if (!request) return;
+    const controller = new AbortController();
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]);
+
+    const run = async () => {
+      try {
+        const data = await fetchWeather(request.city, request.units, signal);
+        if (controller.signal.aborted) return;
+        setWeather(data);
+        setWeatherUnit(request.units);
+      } catch (e) {
+        if (controller.signal.aborted) return;
+        setError(e instanceof Error ? e.message : 'Something went wrong');
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    };
+    void run();
+
+    return () => controller.abort();
+  }, [request]);
 
   const addLocation = () => {
     if (!weather) return;
@@ -52,16 +75,12 @@ export function App() {
 
   return (
     <>
-      <SearchBar
-        onSearch={(name) => loadWeather(name, unit, AbortSignal.timeout(10000))}
-        unit={unit}
-        onUnit={setUnit}
-      />
+      <SearchBar onSearch={(name) => startRequest(name, unit)} unit={unit} onUnit={setUnit} />
       <SavedLocations
         locations={locations}
         onSelect={(loc) => {
           setUnit(loc.units);
-          return loadWeather(loc.name, loc.units, AbortSignal.timeout(10000));
+          startRequest(loc.name, loc.units);
         }}
         onRefetch={refetch}
         onRemove={(loc) => remove(loc.id)}

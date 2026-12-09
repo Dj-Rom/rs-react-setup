@@ -135,3 +135,35 @@
 - **Decision & justification:** Student stripped transient fetch status/error via `toStored`/`revive` in `useLocations`, stored cached `tempC` via `toCelsius` / `fromCelsius`, and used `fetchForecast(latitude, longitude, 'metric')` for per-item refetch.
 - **Concepts explained:** Minor spec alignment (`id: string` vs `id: number`), removing unused types/files before coverage checks, and checking understanding of why `revive` resets `status` to `"idle"`.
 - **TODO:** Move search and per-item refetch into `useEffect` with cleanup (Feature 6), design & implement Error Boundary (Feature 7), plan & write Vitest + RTL unit tests (Feature 8), run `pnpm format:fix`, and deploy.
+
+## 2026-12-09 — Feature 6 decision: `useEffect` fetching & per-item refetch in `useLocations`
+
+- **Did:** Recorded the student's decision for Feature 6 (`useEffect` fetching and per-item refetch cleanup) and outlined the implementation steps for `src/App.tsx` and `src/hooks/useLocationStates.ts`.
+- **Options considered:** Per-item refetch via (1) a `useEffect` inside each `LocationItem` card vs (2) a single `useEffect` inside `useLocations` with a `Map<number, AbortController>` ref. Criteria: preventing duplicate requests, cancelling on item removal/unmount, keeping UI separate from network logic. Reading: `docs/hooks.md` → _Basic Hooks_ (`useEffect`).
+- **Decision & justification:** Student chose Option 2 (single `useEffect` inside `useLocations` with `AbortController`) — in their words: better performance with one `useEffect` instead of one per card, and keeping all network requests in one hook without mixing UI with networking.
+- **Concepts explained:** Separating the unmount-cleanup `useEffect` from the `locations`-watching `useEffect` so starting one refetch doesn't abort another; checking `controller.signal.aborted` in `catch` and `finally`; and setting `loading = true` in the event handler rather than synchronously inside `useEffect` to satisfy `react/set-state-in-effect`.
+- **TODO:** Student to implement `useEffect` fetching + cleanup in `src/App.tsx` and `src/hooks/useLocationStates.ts`, then review and verify with `tsc` and `oxlint`.
+
+## 2026-12-09 — Feature 6 decision: `useEffect` fetching & per-item refetch in `useLocations`
+
+- **Did:** Recorded the student's decision for Feature 6 (`useEffect` fetching and per-item refetch cleanup) and outlined the implementation steps for `src/App.tsx` and `src/hooks/useLocationStates.ts`.
+- **Options considered:** Per-item refetch via (1) a `useEffect` inside each `LocationItem` card vs (2) a single `useEffect` inside `useLocations` with a `Map<number, AbortController>` ref. Criteria: preventing duplicate requests, cancelling on item removal/unmount, keeping UI separate from network logic. Reading: `docs/hooks.md` → _Basic Hooks_ (`useEffect`).
+- **Decision & justification:** Student chose Option 2 (single `useEffect` inside `useLocations` with `AbortController`) — in their words: better performance with one `useEffect` instead of one per card, and keeping all network requests in one hook without mixing UI with networking.
+- **Concepts explained:** Separating the unmount-cleanup `useEffect` from the `locations`-watching `useEffect` so starting one refetch doesn't abort another; checking `controller.signal.aborted` in `catch` and `finally`; and setting `loading = true` in the event handler rather than synchronously inside `useEffect` to satisfy `react/set-state-in-effect`.
+- **TODO:** Student to implement `useEffect` fetching + cleanup in `src/App.tsx` and `src/hooks/useLocationStates.ts`, then review and verify with `tsc` and `oxlint`.
+
+## 2026-12-09 — Completed Feature 6 (`useEffect` fetching & `AbortController` cleanup)
+
+- **Did:** Student refactored search/select fetching in `src/App.tsx` into a `useEffect([request])` with `AbortController` + `AbortSignal.any([controller.signal, AbortSignal.timeout(10000)])` and refactored per-item refetch in `src/hooks/useLocationStates.ts` into a `useEffect([locations, patch])` backed by `useRef(new Map<number, AbortController>())` plus a dedicated unmount cleanup `useEffect`. Verified `tsc` (0 errors) and `oxlint` (0 errors, 3 `max-lines-per-function` warnings).
+- **Options considered:** Student also asked about adding Google-style JSDoc comments across all functions; explained Google TypeScript Style Guide JSDoc conventions (no redundant `{type}` annotations, focus on exported functions/hooks) rather than bulk-editing all files for the student.
+- **Decision & justification:** Implemented the previously logged Option 2 (`useEffect` inside `useLocations` with `AbortController` map) and `useEffect([request])` in `App.tsx`.
+- **Concepts explained:** Google TypeScript JSDoc conventions (`/** ... */` without duplicating TS types, documenting exported APIs/hooks) and verifying `AbortSignal.any` + cleanup behavior.
+- **TODO:** Optionally add concise JSDoc comments to key exported functions; proceed to Feature 7 (Error Boundary design decision & implementation) and Feature 8 (testing strategy decision & Vitest + RTL unit tests).
+
+## 2026-12-09 — Completed Feature 6 (`useEffect` fetching & `AbortController` cleanup)
+
+- **Did:** Student refactored search/select fetching in `src/App.tsx` into a `useEffect([request])` with `AbortController` + `AbortSignal.any([controller.signal, AbortSignal.timeout(10000)])` and refactored per-item refetch in `src/hooks/useLocationStates.ts` into a `useEffect([locations, patch])` backed by `useRef(new Map<number, AbortController>())` plus a dedicated unmount cleanup `useEffect`. Verified `tsc` (0 errors) and `oxlint` (0 errors, 3 `max-lines-per-function` warnings).
+- **Options considered:** Student also asked about adding Google-style JSDoc comments across all functions; explained Google TypeScript Style Guide JSDoc conventions (no redundant `{type}` annotations, focus on exported functions/hooks) rather than bulk-editing all files for the student.
+- **Decision & justification:** Implemented the previously logged Option 2 (`useEffect` inside `useLocations` with `AbortController` map) and `useEffect([request])` in `App.tsx`.
+- **Concepts explained:** Google TypeScript JSDoc conventions (`/** ... */` without duplicating TS types, documenting exported APIs/hooks) and verifying `AbortSignal.any` + cleanup behavior.
+- **TODO:** Optionally add concise JSDoc comments to key exported functions; proceed to Feature 7 (Error Boundary design decision & implementation) and Feature 8 (testing strategy decision & Vitest + RTL unit tests).
