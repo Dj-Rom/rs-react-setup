@@ -167,3 +167,19 @@
 - **Decision & justification:** Implemented the previously logged Option 2 (`useEffect` inside `useLocations` with `AbortController` map) and `useEffect([request])` in `App.tsx`.
 - **Concepts explained:** Google TypeScript JSDoc conventions (`/** ... */` without duplicating TS types, documenting exported APIs/hooks) and verifying `AbortSignal.any` + cleanup behavior.
 - **TODO:** Optionally add concise JSDoc comments to key exported functions; proceed to Feature 7 (Error Boundary design decision & implementation) and Feature 8 (testing strategy decision & Vitest + RTL unit tests).
+
+## 2026-12-09 — Feature 7 decision: Error Boundary design
+
+- **Did:** Recorded the student's choices for Error Boundary placement and recovery and outlined the implementation plan for `ErrorBoundary` and the error test trigger.
+- **Options considered:** Placement: (1A) wrap the whole app vs (1B) wrap only a subsection; Recovery: (2A) in-place state reset ("Try again") vs (2B) full page reload; error logging via `componentDidCatch` and a render-time test trigger button. Reading: `docs/README.md` → React Error Boundary link.
+- **Decision & justification:** Declined by student — chose 1A (wrap whole app) and 2A (in-place "Try again" state reset) without giving a reason yet. Justification still owed.
+- **Concepts explained:** Why Error Boundary is the single allowed class component (`getDerivedStateFromError` + `componentDidCatch`), why throwing inside `onClick` is not caught (must throw during render via state), and why keeping the trigger state inside the boundary lets "Try again" remount cleanly without re-throwing.
+- **TODO:** Student to provide one-line justification for 1A + 2A and implement `ErrorBoundary` + test-trigger button, then verify with `tsc` and `oxlint`.
+
+## 2026-12-09 — Completed Feature 7 (`ErrorBoundary` & `ErrorTestButton`)
+
+- **Did:** Student created the class component `src/components/errorBoundary/ErrorBoundary.tsx` (`getDerivedStateFromError`, `componentDidCatch` with `console.error`, `role="alert"` fallback UI with `"Try again"` reset), created the functional trigger `src/components/errorBoundary/ErrorTestButton.tsx`, and wrapped `<Dashboard />` inside `<ErrorBoundary>` in `src/App.tsx`. Verified `pnpm verify:harness`, `tsc` (0 errors), and `oxlint` (0 errors; 0 warnings on the new files).
+- **Options considered:** Presented Feature 8 (testing strategy): mocking network calls with (A) Vitest mocks (`vi.spyOn(globalThis, 'fetch')` / `vi.mock`) vs (B) MSW (Mock Service Worker); criteria: testing user-visible behavior (RTL + `userEvent`) vs implementation details, covering pure utils/state logic, custom hooks, UI states, and Error Boundary fallback, with no real network calls. Reading: `docs/README.md` → Vitest & React Testing Library links.
+- **Decision & justification:** Implemented the previously logged 1A + 2A Error Boundary design (one-line justification for 1A + 2A still owed); Feature 8 testing strategy decision awaiting student's choice and justification.
+- **Concepts explained:** Verified render-time error trigger inside a functional child component and clean remount recovery on `"Try again"`.
+- **TODO:** Record student's one-line justifications for Error Boundary (1A + 2A) and Feature 8 testing strategy; write Vitest + RTL unit tests meeting ≥80% statement coverage (≥50% branch/function/line); run `pnpm format:fix`, commit, push, and deploy.

@@ -7,14 +7,16 @@ import { Loader } from './components/loader/Loader';
 import type { Units, WeatherResponse } from './types/weather';
 import { toCelsius } from './utils/temperature';
 import { useLocations } from './hooks/useLocationStates';
-
+import { ErrorBoundary } from './components/errorBoundary/ErrorBoundary';
+import { ErrorTestButton } from './components/errorBoundary/ErrorTestButton';
+import './styles/App.css';
 interface WeatherRequest {
   city: string;
   units: Units;
   seq: number;
 }
 
-export function App() {
+function Dashboard() {
   const { locations, add, remove, refetch } = useLocations();
   const [unit, setUnit] = useState<Units>('metric');
   const [weatherUnit, setWeatherUnit] = useState<Units>('metric');
@@ -95,6 +97,15 @@ export function App() {
           </button>
         </>
       )}
+      <ErrorTestButton />
     </>
+  );
+}
+
+export function App() {
+  return (
+    <ErrorBoundary>
+      <Dashboard />
+    </ErrorBoundary>
   );
 }
