@@ -21,6 +21,7 @@
     "coverage",
     "node_modules",
     "scripts",
+    "src/routeTree.gen.ts",
     ".agents",
     ".claude",
     ".codex",
