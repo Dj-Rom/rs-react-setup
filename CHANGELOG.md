@@ -97,3 +97,27 @@
 - **Decision & justification:** Continuing logged Decisions 1 & 2; no new architectural decision needed.
 - **Concepts explained:** How `!Number.isInteger(id) || id <= 0` guards against `NaN`, floats, zero, and negative IDs before hitting the API.
 - **TODO:** Remove redundant `role="status"` from `<output>` in `src/components/Loader.tsx`, then implement Feature 5 (search input synced with URL + resetting `page: 1` in `src/routes/characters.tsx`) and Feature 6 (`src/routes/about.tsx`).
+
+## 2026-12-18 — Completed Feature 5 (URL-synced search & `SearchForm`)
+
+- **Did:** Student created `src/components/SearchForm.tsx` and `src/styles/searchForm.module.css` and wired URL-synced search resetting `page: 1` via `Route.useNavigate()` + `key={search ?? ''}` in `src/routes/characters.tsx`. Verified `tsc --noEmit` (0 errors), `pnpm build` (passed), and `pnpm lint` (0 errors, 4 warnings: 2 in `about.tsx`, `unicorn/no-useless-undefined` in `SearchForm.tsx:12`, and `max-lines-per-function` in `characters.tsx:27`).
+- **Options considered:** Decoupled `SearchForm` component with local `useState` + `initialValue`/`onSearch` props vs inline search state in `CharactersPage`.
+- **Decision & justification:** Student built a separate `SearchForm` component synchronized with URL search params via `key={search ?? ''}`, continuing the logged URL Option 1 architecture.
+- **Concepts explained:** Keeping typing state local in `SearchForm` while syncing URL changes via `key` + `initialValue`, proper TypeScript callback typing (`(param: Type) => void`), and splitting `CharactersPage` (e.g. `Pagination` component) to keep functions under 50 lines.
+- **TODO:** Optionally clean up the 2 lint warnings (`SearchForm.tsx:12` and splitting `Pagination` out of `characters.tsx`), implement Feature 6 (`src/routes/about.tsx`), then run Decision 3 (unit testing strategy, Feature 8) and Decision 4 (Playwright E2E scope & structure, Feature 9).
+
+## 2026-12-18 — Extracted `Pagination` component and cleared search/list lint warnings
+
+- **Did:** Student extracted `src/components/Pagination.tsx`, moved shared prop/search types (`PaginationProps`, `CharactersSearch`, `SearchFormProps`) into `src/types/types.ts`, switched `SearchForm`'s `onSearch` callback to `(value: string) => void`, and updated `src/routes/characters.tsx`. Verified `tsc --noEmit` (0 errors), `pnpm lint` (0 errors, only 2 placeholder warnings left in `src/routes/about.tsx`), and `pnpm build` (passed).
+- **Options considered:** Extracting `Pagination` into its own component vs keeping pagination inline in `CharactersPage`.
+- **Decision & justification:** Extracted `Pagination` to keep `CharactersPage` concise and easier to unit-test.
+- **Concepts explained:** Destructuring a single typed `props` object in React + TypeScript components and keeping `search: value || undefined` explicit in `navigate`.
+- **TODO:** Implement Feature 6 (`src/routes/about.tsx`), then present Decision 3 (unit testing strategy, Feature 8) and Decision 4 (Playwright E2E scope & structure, Feature 9).
+
+## 2026-12-18 — Completed Feature 6 (`About` page) & presented Decision 3 (Unit testing strategy)
+
+- **Did:** Reviewed `src/routes/about.tsx` and `src/styles/about.module.css`; ran `tsc --noEmit` (0 errors), `pnpm lint` (0 errors, 0 warnings), and `pnpm build` (passed). Presented Decision 3 (unit testing strategy for Feature 8).
+- **Options considered:** Unit testing strategy — network mocking (Vitest mocks via `vi.spyOn(globalThis, 'fetch')` / `vi.mock` vs MSW) and test split between unit/RTL (API layer, components, router flows with `createMemoryHistory`) vs Playwright E2E. Criteria: setup cost vs HTTP realism, catching edge cases/errors in unit vs full user journeys in E2E, and meeting coverage thresholds cleanly. Reading: `docs/README.md` → Vitest & React Testing Library docs.
+- **Decision & justification:** Unresolved (not student's call) — Decision 3 just presented; awaiting student's choice and one-line justification.
+- **Concepts explained:** Why `rel="noopener noreferrer"` is a declarative HTML attribute (not direct DOM manipulation), and fixing the placeholder GitHub URL in `src/routes/about.tsx`.
+- **TODO:** Fix the placeholder GitHub link (`your-username` → `Dj-Rom`) in `src/routes/about.tsx`, then student decides the unit testing strategy (with one-line justification) before writing Feature 8 tests.
