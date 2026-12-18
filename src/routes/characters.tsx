@@ -3,8 +3,9 @@ import { fetchCharacters } from '../api/characters';
 import Loader from '../components/Loader';
 import styles from '../styles/character.module.css';
 import Thumb from '../components/Thumb';
-
-type CharactersSearch = { page: number; search?: string };
+import SearchForm from '../components/SearchForm';
+import Pagination from '../components/Pagination';
+import type { CharactersSearch } from '../types/types';
 
 export const Route = createFileRoute('/characters')({
   validateSearch: (raw: Record<string, unknown>): CharactersSearch => {
@@ -24,11 +25,20 @@ export const Route = createFileRoute('/characters')({
 });
 
 function CharactersPage() {
+  const navigate = Route.useNavigate();
+
+  const handleSearch = (value: string) => {
+    void navigate({
+      to: '/characters',
+      search: { page: 1, search: value || undefined },
+    });
+  };
   const { results, info } = Route.useLoaderData();
   const { page, search } = Route.useSearch();
 
   return (
     <section className={styles.page}>
+      <SearchForm key={search ?? ''} initialValue={search} onSearch={handleSearch} />
       {results.length === 0 && <p className={styles.empty}>Nothing found</p>}
 
       <div className={styles.layout}>
@@ -52,23 +62,7 @@ function CharactersPage() {
         <Outlet />
       </div>
 
-      {info.pages > 1 && (
-        <nav className={styles.pagination}>
-          {info.prev && (
-            <Link to="/characters" search={{ page: page - 1, search }} className={styles.button}>
-              Prev
-            </Link>
-          )}
-          <span>
-            {page} / {info.pages}
-          </span>
-          {info.next && (
-            <Link to="/characters" search={{ page: page + 1, search }} className={styles.button}>
-              Next
-            </Link>
-          )}
-        </nav>
-      )}
+      {info.pages > 1 && <Pagination info={info} page={page} search={search} />}
     </section>
   );
 }

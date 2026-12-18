@@ -33,3 +33,13 @@ export interface CharactersResponse {
   info: CharactersInfo;
   results: Character[];
 }
+export type PaginationProps = {
+  info: CharactersInfo;
+  page: number;
+  search?: string;
+};
+export type CharactersSearch = { page: number; search?: string };
+export type SearchFormProps = {
+  initialValue?: string;
+  onSearch: (value: string) => void;
+};
