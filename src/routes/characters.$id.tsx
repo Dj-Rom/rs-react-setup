@@ -1,9 +1,46 @@
-import { createFileRoute } from '@tanstack/react-router';
-
+import { createFileRoute, ErrorComponent, Link, notFound } from '@tanstack/react-router';
+import { fetchCharacterById } from '../api/characters';
+import Loader from '../components/Loader';
+import styles from '../styles/characterDetails.module.css';
+import Thumb from '../components/Thumb';
 export const Route = createFileRoute('/characters/$id')({
-  component: RouteComponent,
+  loader: ({ params, abortController }) => {
+    const id = Number(params.id);
+    if (!Number.isInteger(id) || id <= 0) throw notFound();
+    return fetchCharacterById(id, abortController.signal);
+  },
+  component: CharacterDetails,
+  pendingComponent: Loader,
+  errorComponent: ErrorComponent,
 });
 
-function RouteComponent() {
-  return <div>Hello "/characters/$id"!</div>;
+function CharacterDetails() {
+  const character = Route.useLoaderData();
+  const search = Route.useSearch();
+  const rows = [
+    ['ID', character.id],
+    ['Status', character.status],
+    ['Species', character.species],
+    ['Gender', character.gender],
+    ['Origin', character.origin.name],
+    ['Location', character.location.name],
+  ];
+
+  return (
+    <aside className={styles.card}>
+      <Link to="/characters" search={search}>
+        Close
+      </Link>
+      <Thumb key={character.image} src={character.image} />
+      <h2 className={styles.name}>{character.name}</h2>
+      <dl className={styles.info}>
+        {rows.map(([label, value]) => (
+          <div key={label} className={styles.row}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+  );
 }

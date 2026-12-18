@@ -1,25 +1,54 @@
-import { createRootRoute, Outlet } from '@tanstack/react-router';
-import { Link } from '@tanstack/react-router';
+import { createRootRoute, ErrorComponent, Link, Outlet } from '@tanstack/react-router';
+import Loader from '../components/Loader';
+import styles from '../styles/root.module.css';
 
 export const Route = createRootRoute({
-  component: () => (
-    <>
-      <h1>Character Catalog</h1>
-      <nav>
-        <Link to="/about">About</Link>
-        <br />
-        <Link to="/">Home</Link>
-        <br />
-        <Link to="/characters">Characters</Link>
-      </nav>
-      <Outlet />
-    </>
-  ),
-  notFoundComponent: () => (
-    <>
-      <h1>404</h1>
-      <p>Страница не найдена</p>
-      <Link to="/">На главную</Link>
-    </>
-  ),
+  component: RootLayout,
+  pendingComponent: Loader,
+  errorComponent: ErrorComponent,
+  notFoundComponent: NotFound,
 });
+
+function RootLayout() {
+  const linkProps = {
+    className: styles.link,
+    activeProps: { className: styles.active },
+  };
+
+  return (
+    <div className={styles.app}>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Character Catalog</h1>
+        <nav className={styles.nav}>
+          <Link to="/" activeOptions={{ exact: true }} {...linkProps}>
+            Home
+          </Link>
+          <Link
+            to="/characters"
+            search={{ page: 1 }}
+            activeOptions={{ includeSearch: false }}
+            {...linkProps}
+          >
+            Characters
+          </Link>
+          <Link to="/about" {...linkProps}>
+            About
+          </Link>
+        </nav>
+      </header>
+      <Outlet />
+    </div>
+  );
+}
+
+function NotFound() {
+  return (
+    <main className={styles.notFound}>
+      <h2 className={styles.code}>404</h2>
+      <p>Page not found</p>
+      <Link to="/" className={styles.link}>
+        Back to home
+      </Link>
+    </main>
+  );
+}

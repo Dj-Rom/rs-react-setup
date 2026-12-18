@@ -1,0 +1,62 @@
+:global(body) {
+  margin: 0;
+  background: #060718;
+}
+
+.app {
+  min-height: 100vh;
+  color: #e6e9ff;
+  font-family: system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 85% 5%, rgb(122 60 200 / 35%), transparent 45%),
+    radial-gradient(circle at 5% 95%, rgb(0 170 200 / 25%), transparent 45%), #060718;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgb(138 123 255 / 30%);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  text-shadow: 0 0 12px #a58bff;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+}
+
+.link {
+  padding: 8px 16px;
+  color: #e6e9ff;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.link:hover {
+  border-color: #8a7bff;
+}
+
+.active {
+  border-color: #7df9ff;
+  box-shadow: 0 0 12px rgb(125 249 255 / 45%);
+}
+
+.notFound {
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.code {
+  margin: 0;
+  font-size: 5rem;
+  text-shadow: 0 0 24px #a58bff;
+}

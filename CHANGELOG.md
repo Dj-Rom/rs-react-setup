@@ -57,3 +57,43 @@
 - **Decision & justification:** Implemented root layout + `notFoundComponent` per the logged file-based TanStack Router architecture.
 - **Concepts explained:** Handling Rick & Morty API's HTTP 404 on empty search results as an empty list rather than a fatal error, enforcing `?page=1` by default via `validateSearch` + `redirect`, and keeping UI text language consistent.
 - **TODO:** Populate `src/types/types.ts` and `src/api/characters.ts` for Rick & Morty API, then build Feature 3 & Feature 5 (`validateSearch`, URL-synced pagination, search resetting page to 1, and `<Outlet />` in `src/routes/characters.tsx`, plus `/` redirect in `src/routes/index.tsx`).
+
+## 2026-12-17 — Review of types, API layer, and initial Features 3–4 routes
+
+- **Did:** Reviewed student's new `src/types/types.ts`, `src/api/characters.ts`, `src/routes/index.tsx`, `src/routes/characters.tsx`, and `src/routes/characters.$id.tsx`, and ran `tsc --noEmit` and `pnpm lint`.
+- **Options considered:** Continuing implementation of the previously logged TanStack Router file-based + URL Option 1 architecture.
+- **Decision & justification:** No new architectural decision in this step (implementing logged Decisions 1 & 2).
+- **Concepts explained:** Why `<Link to="/characters">` requires `search={{ page: 1 }}` once `validateSearch` marks `page: number` as required; guarding pagination against `info.pages === 0`; adding `pendingComponent`/`errorComponent`, URL-synced search resetting `page: 1`, full master-detail card with Close link preserving search params, invalid `id` handling, and real About page content.
+- **TODO:** Fix the TypeScript error in `src/routes/__root.tsx:13`, finish Features 3–7 (`characters.tsx`, `characters.$id.tsx`, `about.tsx`, language consistency in `__root.tsx`, and plain CSS layout), then move to Decision 3 (unit testing strategy).
+
+## 2026-12-17 — Added `Loader`, `pendingComponent`/`errorComponent`, and fixed root link TS error
+
+- **Did:** Student created `src/components/Loader.tsx`, wired `pendingComponent: Loader` and `errorComponent: ErrorComponent` + `info.pages > 1` guard in `src/routes/characters.tsx`, and fixed `<Link to="/characters" search={{ page: 1 }}>` in `src/routes/__root.tsx`. Verified `tsc --noEmit` (0 errors) and `pnpm lint` (0 errors, 2 warnings in `about.tsx`).
+- **Options considered:** Per-route `pendingComponent` vs router-wide `defaultPendingComponent` in `createRouter`.
+- **Decision & justification:** Implementing logged routing design; student also explained `loaderDeps` in their own words (tells the router which search parameters the request depends on).
+- **Concepts explained:** Difference between `loader` (data-fetching function) and `pendingComponent` (loading UI component) in TanStack Router, why `src/routes/__root.tsx` should not set `loader: Loader`, and adding `role="status"` to `Loader` for accessibility and testing.
+- **TODO:** Remove `loader: Loader` from `src/routes/__root.tsx`, add `role="status"` to `Loader.tsx`, wire `pendingComponent`/`errorComponent` + full detail card & close link in `src/routes/characters.$id.tsx`, and implement Feature 5 (URL-synced search in `src/routes/characters.tsx`).
+
+## 2026-12-17 — Feature 4 (Master-detail) check
+
+- **Did:** Reviewed `src/routes/__root.tsx`, `src/components/Loader.tsx`, `src/routes/characters.tsx`, and `src/routes/characters.$id.tsx`; ran `tsc --noEmit` (0 errors) and `pnpm lint` (1 error: `jsx-a11y/prefer-tag-over-role` on `src/components/Loader.tsx:2`, 2 warnings on `about.tsx`).
+- **Options considered:** Completing Feature 4 master-detail requirements (detail fields, Close `<Link>` preserving parent search params, side-by-side CSS layout, invalid `$id` guard) within the logged nested `<Outlet />` architecture.
+- **Decision & justification:** Continuing logged Decisions 1 & 2; no new architectural decision required.
+- **Concepts explained:** Using semantic `<output>` instead of `<div role="status">` (implicit `status` role + satisfies `oxlint`), why child route `characters.$id.tsx` inherits parent search params via `Route.useSearch()` for the Close link, guarding `Number(params.id)` against `NaN`/non-positive values, and `trim() || undefined` in `validateSearch`.
+- **TODO:** Replace `<div role="status">` with `<output>` in `Loader.tsx`, add character detail fields + Close `<Link>` + invalid `id` check in `characters.$id.tsx`, add side-by-side CSS layout for list + `<Outlet />`, fix `trim() || undefined` in `characters.tsx`, then implement Feature 5 (URL search) and Feature 6 (About).
+
+## 2026-12-17 — Full feature check (Features 1–9) after styling, `Thumb`, and detail card
+
+- **Did:** Reviewed all source files (`__root.tsx`, `characters.tsx`, `characters.$id.tsx`, `about.tsx`, `Loader.tsx`, `Thumb.tsx`, CSS modules) against `docs/TASK.md` Features 1–9; ran `tsc --noEmit` (0 errors), `pnpm build` (passed), and `pnpm lint` (1 error: redundant `role="status"` on `<output>` in `Loader.tsx`; 2 warnings in `about.tsx`).
+- **Options considered:** Image loading indicator implemented via dedicated `Thumb.tsx` component with local `loading` state + CSS spinner; master-detail layout implemented with CSS Modules.
+- **Decision & justification:** Continuing logged Decisions 1 & 2; Features 1, 2, and 7 are done, Features 3 and 4 are nearly complete, and Features 5, 6, 8, and 9 remain.
+- **Concepts explained:** Removing redundant `role="status"` on `<output>`, using `<aside>`/`<section>` instead of nested `<main>` inside `<Outlet />`, resetting `Thumb` state on character switch via `key={character.image}`, adding the Close `<Link>` preserving search params and invalid `$id` guard in `characters.$id.tsx`.
+- **TODO:** Fix `Loader.tsx` lint error, finish Feature 4 (`Close` link, `<aside>`/`<section>`, `key={character.image}`, invalid `$id` check), implement Feature 5 (search form updating URL & resetting `page: 1`) and Feature 6 (About page), then hold Decision 3 (unit testing strategy) and Decision 4 (Playwright E2E scope & structure).
+
+## 2026-12-18 — Completed Feature 4 (Master-detail via `Outlet`)
+
+- **Did:** Student finalized `src/routes/characters.$id.tsx` with Close `<Link>` preserving search params, `<aside>` semantic container, `key={character.image}` on `<Thumb>`, and invalid `id` validation throwing `notFound()`. Verified `tsc --noEmit` (0 errors) and `pnpm lint` (0 errors in `characters.$id.tsx`; 1 remaining error on redundant `role="status"` in `src/components/Loader.tsx`).
+- **Options considered:** Completing Feature 4 within the logged file-based TanStack Router + nested `<Outlet />` architecture.
+- **Decision & justification:** Continuing logged Decisions 1 & 2; no new architectural decision needed.
+- **Concepts explained:** How `!Number.isInteger(id) || id <= 0` guards against `NaN`, floats, zero, and negative IDs before hitting the API.
+- **TODO:** Remove redundant `role="status"` from `<output>` in `src/components/Loader.tsx`, then implement Feature 5 (search input synced with URL + resetting `page: 1` in `src/routes/characters.tsx`) and Feature 6 (`src/routes/about.tsx`).
