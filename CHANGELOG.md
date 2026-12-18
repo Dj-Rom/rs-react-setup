@@ -121,3 +121,21 @@
 - **Decision & justification:** Unresolved (not student's call) — Decision 3 just presented; awaiting student's choice and one-line justification.
 - **Concepts explained:** Why `rel="noopener noreferrer"` is a declarative HTML attribute (not direct DOM manipulation), and fixing the placeholder GitHub URL in `src/routes/about.tsx`.
 - **TODO:** Fix the placeholder GitHub link (`your-username` → `Dj-Rom`) in `src/routes/about.tsx`, then student decides the unit testing strategy (with one-line justification) before writing Feature 8 tests.
+
+## 2026-12-19 — Decision 3: Chose MSW for network mocking in unit tests
+
+- **Did:** Recorded the student's choice of MSW for mocking HTTP requests in unit/RTL tests and installed `msw` as a devDependency.
+- **Options considered:** Unit-test network mocking: Vitest mocks (`vi.spyOn(globalThis, 'fetch')` / `vi.mock`) vs MSW (`msw/node` `setupServer`), plus splitting responsibilities between unit/RTL and Playwright E2E. Criteria: setup simplicity vs HTTP-level realism, per-test error/edge-case overrides, and clean coverage. Reading: `docs/README.md` → Vitest & React Testing Library docs.
+- **Decision & justification:** Student chose **MSW** — in their words: "because it is standart in 2026." (Unit/RTL vs E2E scope split to be confirmed before writing specs.)
+- **Concepts explained:** How `msw/node` intercepts `fetch` inside the Vitest process via `vitest.setup.ts` (`beforeAll`/`afterEach`/`afterAll` with `onUnhandledRequest: 'error'`), and the difference between unit/RTL (jsdom) and Playwright E2E (real browser against built app).
+- **TODO:** Student to state what goes into unit/RTL tests vs E2E, then create `src/mocks/handlers.ts`, `src/mocks/server.ts`, wire `vitest.setup.ts`, and write Feature 8 unit/RTL tests meeting coverage thresholds.
+
+## 2026-12-19 — Completed Feature 8 (Unit tests with MSW) & presented Decision 4 (Playwright E2E)
+
+- **Did:** Student set up MSW v3 (`src/mocks/handlers.ts`, `src/mocks/server.ts`, `vitest.setup.ts`), wrote unit/RTL tests (`src/test/characterApi.test.ts`, `src/test/Character.test.tsx`, `src/test/Character.$id.test.ts`, `src/test/About.test.ts`, `src/test/Utils.tsx`), and configured `vite.config.ts` (`autoCodeSplitting: false`, excluded `src/mocks/**` and `src/test/**` from coverage). Verified `tsc --noEmit` (0 errors) and `pnpm coverage` (5/5 files, 29/29 tests passed; 86.48% statements, 88.75% branches, 76.47% functions, 85.71% lines — all thresholds met). Presented Decision 4 (Playwright E2E scope & structure).
+- **Options considered:** Decision 4 — E2E scope (core journeys: pagination, open/close detail, search, 404; plus optional About/reload), spec structure (inline role-based locators in `e2e/*.spec.ts` vs Page Object / helper wrapper), and network handling (live Rick & Morty API vs `page.route()`). Criteria: readability vs maintainability for a small suite, focusing on user-visible behavior and URLs against the production build (`pnpm build && pnpm preview`), and headless stability. Reading: `docs/README.md` → Playwright docs.
+- **Decision & justification:**
+  - Feature 8 (MSW): Completed per logged Decision 3.
+  - Decision 4 (Playwright E2E): Unresolved (not student's call) — just presented; awaiting student's choice and one-line justification.
+- **Concepts explained:** Why `autoCodeSplitting` caused >1s cold-start chunk transform timeouts in jsdom coverage runs, MSW v3's `onUnhandledFrame` option (renamed from v2's `onUnhandledRequest`), and `.tsx` requirement for files containing JSX.
+- **TODO:** Commit/push Feature 8 (optionally removing leftover `src/mocks/setup.ts` if present), then student decides Decision 4 (Playwright E2E scope, structure, and network approach + one-line justification) before writing `e2e/` specs.

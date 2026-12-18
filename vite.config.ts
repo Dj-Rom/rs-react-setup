@@ -22,7 +22,7 @@ export default defineConfig({
   plugins: [
     tanstackRouter({
       target: 'react',
-      autoCodeSplitting: true,
+      autoCodeSplitting: false,
     }),
     react(),
   ],
@@ -45,8 +45,10 @@ export default defineConfig({
       },
       exclude: [
         'src/main.tsx',
+        'src/mocks/**',
         'src/vite-env.d.ts',
         'src/routeTree.gen.ts',
+        'src/test/**',
         '**/*.config.*',
         '**/*.test.{ts,tsx}',
       ],
