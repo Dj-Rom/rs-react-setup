@@ -147,3 +147,19 @@
 - **Decision & justification:** Student chose full core + optional coverage, inline locators in `e2e/*.spec.ts`, and the live Rick & Morty API — one-line justification requested and pending.
 - **Concepts explained:** How Playwright runs Chromium against `pnpm build && pnpm preview` (configured in `playwright.config.ts`), role-based locators vs CSS Module class names, auto-waiting, and keeping assertions resilient against live API data.
 - **TODO:** Student to provide a one-line justification for Decision 4, write the Playwright specs in `e2e/`, and verify `pnpm e2e` passes headlessly.
+
+## 2026-12-19 — Completed Feature 9 (Playwright E2E tests)
+
+- **Did:** Student replaced `e2e/example.spec.ts` with `e2e/character.spec.ts`, `e2e/character-details.spec.ts`, `e2e/not-found.spec.ts`, `e2e/fixtures.ts`, and `e2e/mock-data.ts` (switching E2E network handling to `page.route(...)` after hitting `TypeError: Failed to fetch` against the live API). Verified `tsc --noEmit` (0 errors), `pnpm lint` (0 errors; only 2 `u`-flag warnings in `e2e/not-found.spec.ts`), and `pnpm e2e` (11/11 passed in 6.0s against `pnpm build && pnpm preview`).
+- **Options considered:** Updated Decision 4 — split specs by route area with inline locators + shared `page.route(...)` fixture (`e2e/fixtures.ts`) instead of live API requests.
+- **Decision & justification:** Switched from live API to `page.route(...)` after observing `TypeError: Failed to fetch` during runs; student's one-line justification in their own words still to be confirmed before final PR reconciliation.
+- **Concepts explained:** Why `react/rules-of-hooks` in React 19 flags Playwright's `use` fixture parameter (solved cleanly by renaming the parameter), splitting `test.describe` blocks under 50 lines, and configuring Netlify SPA fallback (`public/_redirects`) before deployment.
+- **TODO:** Confirm student's one-line justification for Decision 4, add Netlify SPA fallback (`public/_redirects` with `/* /index.html 200`), commit & push Feature 9, run final full check (`verify:harness`, `lint`, `format`, `coverage`, `e2e`, `build`), deploy to Netlify, and open PR from `routing_Dj-Rom` into `routing`.
+
+## 2026-12-19 — Decision 4 justification recorded & added `e2e/about.spec.ts`
+
+- **Did:** Student added `e2e/about.spec.ts` (5 tests covering navigation to `/about`, author info, and external links) and gave their justification for Decision 4. Verified `tsc --noEmit` (0 errors), `pnpm lint` (0 errors, 0 warnings in `about.spec.ts`), and `pnpm e2e` (all 16 tests across 4 files passed against `pnpm build && pnpm preview`).
+- **Options considered:** E2E network mocking via Playwright `page.route(...)` (`e2e/fixtures.ts` + `e2e/mock-data.ts`) vs live Rick & Morty API, plus inline role-based locators split across 4 route-oriented spec files.
+- **Decision & justification:** Student chose local `page.route(...)` mocks with inline locators across 4 spec files (`character.spec.ts`, `character-details.spec.ts`, `about.spec.ts`, `not-found.spec.ts`) — in their words: when hitting the real API, the server can fail to respond, rate-limit/block parallel workers, or have connection issues causing flaky tests, so mocking the expected server responses locally keeps E2E runs stable.
+- **Concepts explained:** Clarified the distinction between local network mocking (`page.route`) and inline locators (calling `page.getByRole(...)` directly in tests rather than wrapping in a Page Object class).
+- **TODO:** Add Netlify SPA fallback (`public/_redirects` with `/* /index.html 200`), commit & push Feature 9, run final verification (`verify:harness`, `lint`, `format`, `coverage`, `e2e`, `build`), deploy to Netlify, and open PR from `routing_Dj-Rom` into `routing`.
