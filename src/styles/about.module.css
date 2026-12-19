@@ -1,0 +1,71 @@
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  box-sizing: border-box;
+  padding: 32px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 85% 10%, rgb(122 60 200 / 40%), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgb(0 170 200 / 25%), transparent 50%), #0b0d24;
+  border: 1px solid rgb(138 123 255 / 40%);
+  border-radius: 20px;
+  box-shadow: 0 0 32px rgb(110 90 255 / 35%);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+  text-shadow: 0 0 12px #a58bff;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: #8f9bd6;
+}
+
+.section {
+  margin: 24px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+.section h3 {
+  margin: 0 0 8px;
+  color: #7df9ff;
+  font-size: 1.1rem;
+}
+
+.section p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.link {
+  padding: 8px 20px;
+  color: #e6e9ff;
+  text-decoration: none;
+  border: 1px solid #8a7bff;
+  border-radius: 999px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: #060718;
+  background: #8a7bff;
+}
