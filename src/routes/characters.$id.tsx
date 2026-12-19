@@ -28,8 +28,8 @@ function CharacterDetails() {
 
   return (
     <aside className={styles.card}>
-      <Link to="/characters" search={search}>
-        Close
+      <Link to="/characters" search={search} className={styles.close} aria-label="Close">
+        ✕
       </Link>
       <Thumb key={character.image} src={character.image} />
       <h2 className={styles.name}>{character.name}</h2>

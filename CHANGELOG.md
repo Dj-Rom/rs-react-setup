@@ -139,3 +139,11 @@
   - Decision 4 (Playwright E2E): Unresolved (not student's call) — just presented; awaiting student's choice and one-line justification.
 - **Concepts explained:** Why `autoCodeSplitting` caused >1s cold-start chunk transform timeouts in jsdom coverage runs, MSW v3's `onUnhandledFrame` option (renamed from v2's `onUnhandledRequest`), and `.tsx` requirement for files containing JSX.
 - **TODO:** Commit/push Feature 8 (optionally removing leftover `src/mocks/setup.ts` if present), then student decides Decision 4 (Playwright E2E scope, structure, and network approach + one-line justification) before writing `e2e/` specs.
+
+## 2026-12-19 — Decision 4: Chose Playwright E2E scope, inline locators, and live API
+
+- **Did:** Recorded the student's choices for Feature 9 (Playwright E2E tests) and outlined the user-journey scenarios to implement in `e2e/`.
+- **Options considered:** E2E scope (core journeys: pagination, open/close detail, search, 404 + optional About/reload), spec structure (inline role-based locators vs Page Object / helper wrapper), and network approach (live Rick & Morty API vs `page.route()`). Criteria: readability vs maintainability on a small suite, user-visible behavior against the production build, and headless run stability. Reading: `docs/README.md` → Playwright docs.
+- **Decision & justification:** Student chose full core + optional coverage, inline locators in `e2e/*.spec.ts`, and the live Rick & Morty API — one-line justification requested and pending.
+- **Concepts explained:** How Playwright runs Chromium against `pnpm build && pnpm preview` (configured in `playwright.config.ts`), role-based locators vs CSS Module class names, auto-waiting, and keeping assertions resilient against live API data.
+- **TODO:** Student to provide a one-line justification for Decision 4, write the Playwright specs in `e2e/`, and verify `pnpm e2e` passes headlessly.

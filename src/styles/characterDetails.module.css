@@ -1,7 +1,9 @@
 .card {
-  max-width: 340px;
-  margin: 24px auto;
-  padding: 24px;
+  position: sticky;
+  top: 24px;
+  flex: 0 1 340px;
+  box-sizing: border-box;
+  padding: 48px 24px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -27,12 +29,36 @@
   box-shadow: 0 0 32px rgb(110 90 255 / 35%);
 }
 
-.avatar {
-  width: 180px;
-  height: 180px;
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #e6e9ff;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid rgb(138 123 255 / 50%);
   border-radius: 50%;
-  border: 3px solid #7df9ff;
-  box-shadow: 0 0 24px #7df9ff;
+  background: rgb(255 255 255 / 5%);
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: #060718;
+  background: #7df9ff;
+  border-color: #7df9ff;
+  box-shadow: 0 0 14px rgb(125 249 255 / 60%);
+  outline: none;
 }
 
 .name {
@@ -53,6 +79,10 @@
   gap: 16px;
   padding: 8px 0;
   border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.row:last-child {
+  border-bottom: none;
 }
 
 .row dt {
