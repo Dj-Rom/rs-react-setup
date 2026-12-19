@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { mockList, renderRoute } from '../test/Utils';
+import { mockList, renderRoute } from './Utils';
 
 describe('/about route', () => {
   it('is reachable from the navigation link', async () => {
@@ -19,8 +19,8 @@ describe('/about route', () => {
 
     expect(await screen.findByRole('heading', { name: 'Author' })).toBeInTheDocument();
     expect(screen.getByText('Aleh Kapusta')).toBeInTheDocument();
-    expect(screen.getByText(/Poznań, Poland/)).toBeInTheDocument();
-    expect(screen.getByText(/Stack:/)).toBeInTheDocument();
+    expect(screen.getByText(/Poznań, Poland/u)).toBeInTheDocument();
+    expect(screen.getByText(/Stack:/u)).toBeInTheDocument();
   });
 
   it.each([

@@ -1,73 +1,95 @@
-import { screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { server } from '../mocks/server';
-import { API } from '../mocks/handlers';
-import { mockList, renderRoute } from '../test/Utils';
+import { API, rick } from '../mocks/handlers';
+import { fetchCharacterById, fetchCharacters, isApiError } from '../api/characters';
 
-describe('/characters/$id route', () => {
-  it('shows the character details', async () => {
-    mockList();
-    renderRoute('/characters/1?page=1');
+const emptyInfo = { count: 0, pages: 0, next: null, prev: null };
 
-    expect(await screen.findByRole('heading', { name: 'Rick Sanchez' })).toBeInTheDocument();
+function captureQuery() {
+  const captured = { search: '' };
 
-    const details = screen.getByRole('complementary');
-    const row = (label: string) => within(details).getByText(label).nextElementSibling;
-
-    expect(row('Status')).toHaveTextContent('Alive');
-    expect(row('Species')).toHaveTextContent('Human');
-    expect(row('Gender')).toHaveTextContent('Male');
-    expect(row('Origin')).toHaveTextContent('Earth (C-137)');
-    expect(row('Location')).toHaveTextContent('Citadel of Ricks');
-  });
-
-  it('keeps the list visible next to the details', async () => {
-    mockList();
-    renderRoute('/characters/1?page=1');
-
-    await screen.findByRole('heading', { name: 'Rick Sanchez' });
-
-    expect(screen.getByRole('link', { name: /Morty Smith/ })).toBeInTheDocument();
-  });
-
-  it('closes the details and keeps page and search in the URL', async () => {
-    const user = userEvent.setup();
-    mockList();
-    const router = renderRoute('/characters/1?page=2&search=rick');
-
-    await user.click(await screen.findByRole('link', { name: 'Close' }));
-
-    await vi.waitFor(() => {
-      expect(router.state.location.pathname).toBe('/characters');
-    });
-    expect(router.state.location.search).toEqual({ page: 2, search: 'rick' });
-    expect(screen.queryByRole('heading', { name: 'Rick Sanchez' })).not.toBeInTheDocument();
-  });
-
-  it.each(['abc', '0', '-5', '1.5'])(
-    'shows "not found" for the invalid id "%s" without calling the API',
-    async (id) => {
-      const requests: string[] = [];
-      mockList();
-      server.use(
-        http.get(`${API}/:id`, ({ request }) => {
-          requests.push(request.url);
-          return HttpResponse.json({});
-        }),
-      );
-      renderRoute(`/characters/${id}?page=1`);
-
-      expect(await screen.findByText('Page not found')).toBeInTheDocument();
-      expect(requests).toEqual([]);
-    },
+  server.use(
+    http.get(API, ({ request }) => {
+      captured.search = new URL(request.url).search;
+      return HttpResponse.json({ info: emptyInfo, results: [] });
+    }),
   );
 
-  it('shows an error when the character does not exist', async () => {
-    mockList();
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    renderRoute('/characters/9999?page=1');
+  return captured;
+}
 
-    expect(await screen.findByText(/Character 9999 not found/)).toBeInTheDocument();
+describe('fetchCharacters', () => {
+  it('returns characters', async () => {
+    const data = await fetchCharacters();
+
+    expect(data.results).toEqual([rick]);
+    expect(data.info.count).toBe(1);
+  });
+
+  it('returns an empty result on 404', async () => {
+    server.use(
+      http.get(API, () => HttpResponse.json({ error: 'There is nothing here' }, { status: 404 })),
+    );
+
+    const data = await fetchCharacters({ name: 'zzzz' });
+
+    expect(data.results).toEqual([]);
+    expect(data.info.count).toBe(0);
+  });
+
+  it('throws ApiError on 500', async () => {
+    server.use(http.get(API, () => new HttpResponse(null, { status: 500 })));
+
+    const error = await fetchCharacters().catch((e: unknown) => e);
+
+    expect(isApiError(error)).toBe(true);
+    expect(error).toMatchObject({ status: 500 });
+  });
+});
+
+describe('fetchCharacters query params', () => {
+  it('sends page and name, trimmed, and skips empty values', async () => {
+    const query = captureQuery();
+
+    await fetchCharacters({ page: 2, name: ' rick ', species: '' });
+
+    expect(query.search).toBe('?page=2&name=rick');
+  });
+
+  it('skips params that are undefined', async () => {
+    const query = captureQuery();
+
+    await fetchCharacters({ page: undefined, name: 'rick' });
+
+    expect(query.search).toBe('?name=rick');
+  });
+});
+
+describe('fetchCharacterById', () => {
+  it('returns one character', async () => {
+    expect(await fetchCharacterById(1)).toEqual(rick);
+  });
+
+  it('throws ApiError with status 404 when not found', async () => {
+    const error = await fetchCharacterById(9999).catch((e: unknown) => e);
+
+    expect(isApiError(error)).toBe(true);
+    expect(error).toMatchObject({ status: 404, message: 'Character 9999 not found' });
+  });
+
+  it('throws ApiError with a generic message on other statuses', async () => {
+    server.use(http.get(`${API}/:id`, () => new HttpResponse(null, { status: 500 })));
+
+    const error = await fetchCharacterById(1).catch((e: unknown) => e);
+
+    expect(error).toMatchObject({ status: 500, message: 'Failed to fetch character 1 (500)' });
+  });
+});
+
+describe('isApiError', () => {
+  it('rejects values that are not API errors', () => {
+    expect(isApiError(new Error('boom'))).toBe(false);
+    expect(isApiError('boom')).toBe(false);
+    expect(isApiError(null)).toBe(false);
   });
 });

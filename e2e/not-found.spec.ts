@@ -13,8 +13,8 @@ test.describe('not found page', () => {
 
     await page.getByRole('link', { name: 'Back to home' }).click();
 
-    await expect(page).toHaveURL(/\/characters\?page=1$/);
-    await expect(page.getByRole('link', { name: /Rick Sanchez/ })).toBeVisible();
+    await expect(page).toHaveURL(/\/characters\?page=1$/u);
+    await expect(page.getByRole('link', { name: /Rick Sanchez/u })).toBeVisible();
   });
 
   test('shows 404 for an invalid character id', async ({ page }) => {

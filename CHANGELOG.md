@@ -163,3 +163,11 @@
 - **Decision & justification:** Student chose local `page.route(...)` mocks with inline locators across 4 spec files (`character.spec.ts`, `character-details.spec.ts`, `about.spec.ts`, `not-found.spec.ts`) — in their words: when hitting the real API, the server can fail to respond, rate-limit/block parallel workers, or have connection issues causing flaky tests, so mocking the expected server responses locally keeps E2E runs stable.
 - **Concepts explained:** Clarified the distinction between local network mocking (`page.route`) and inline locators (calling `page.getByRole(...)` directly in tests rather than wrapping in a Page Object class).
 - **TODO:** Add Netlify SPA fallback (`public/_redirects` with `/* /index.html 200`), commit & push Feature 9, run final verification (`verify:harness`, `lint`, `format`, `coverage`, `e2e`, `build`), deploy to Netlify, and open PR from `routing_Dj-Rom` into `routing`.
+
+## 2026-12-19 — Expanded unit/component tests, added E2E loading spec, and cleared all lint warnings
+
+- **Did:** Student added component unit tests (`Loader.test.tsx`, `Pagination.test.tsx`, `SearchForm.test.tsx`, `Thumb.test.tsx`), split route tests (`Character.test.ts`, `Character.Search.test.ts`, `Character.params.test.ts`, `Character.$id.test.ts`, `Character.$id.error.test.ts`), added `e2e/loading.spec.ts`, and resolved all remaining lint warnings. Verified `tsc --noEmit` (0 errors), `pnpm lint` (0 errors, 0 warnings), `pnpm format` (clean), `pnpm coverage` (12/12 files, 57/57 tests passed; 93.24% statements, 93.75% branches, 88.23% functions, 92.85% lines), and `pnpm e2e` (17/17 passed in 8.4s).
+- **Options considered:** Splitting long `describe` blocks into focused test files and adding dedicated component/loading tests.
+- **Decision & justification:** Continuing logged Decisions 3 (MSW) & 4 (Playwright `page.route` + inline locators); no new architectural decision required.
+- **Concepts explained:** Why JSX test files need `.tsx` (`erasableSyntaxOnly`), `unicorn/prefer-at` (`requests.at(-1)` with optional chaining), Vitest file naming glob (`*.test.ts`), and `no-promise-executor-return`.
+- **TODO:** Deploy branch `routing_Dj-Rom` to a new Netlify site (leaving Task 1's site intact) and open Pull Request from `routing_Dj-Rom` into `routing`.
