@@ -171,3 +171,11 @@
 - **Decision & justification:** Continuing logged Decisions 3 (MSW) & 4 (Playwright `page.route` + inline locators); no new architectural decision required.
 - **Concepts explained:** Why JSX test files need `.tsx` (`erasableSyntaxOnly`), `unicorn/prefer-at` (`requests.at(-1)` with optional chaining), Vitest file naming glob (`*.test.ts`), and `no-promise-executor-return`.
 - **TODO:** Deploy branch `routing_Dj-Rom` to a new Netlify site (leaving Task 1's site intact) and open Pull Request from `routing_Dj-Rom` into `routing`.
+
+## 2026-12-19 — Deployed Character Catalog SPA to Netlify (`rs-react-routing-dj-rom`)
+
+- **Did:** Added `.netlify` to `.gitignore` and created `netlify.toml` (`command = "pnpm build"`, `publish = "dist"`, and `/* -> /index.html 200` SPA fallback), created new Netlify site `rs-react-routing-dj-rom` (leaving Task 1's site intact), and deployed the production build. Verified built `/assets/index-*.js` bundle and HTTP 200 across `/`, `/characters?page=2`, `/characters/1?page=1`, and `/about`.
+- **Options considered:** Deploying to a separate Netlify project vs reusing Task 1's site; configuring build/redirects via `netlify.toml` alongside `public/_redirects`.
+- **Decision & justification:** Student confirmed creating a new Netlify project for Task 2 so Task 1's live deploy stays untouched.
+- **Concepts explained:** Why `netlify.toml` is needed so Netlify runs `pnpm build` and publishes `dist/` (instead of publishing raw source root `index.html`), and verifying SPA fallback redirects on live nested URLs.
+- **TODO:** Open Pull Request from `routing_Dj-Rom` into `routing` (never `main`) with live link `https://rs-react-routing-dj-rom.netlify.app`.
