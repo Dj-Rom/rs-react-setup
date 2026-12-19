@@ -1,8 +1,9 @@
-import { createFileRoute, ErrorComponent, Link, notFound } from '@tanstack/react-router';
+import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { fetchCharacterById } from '../api/characters';
 import Loader from '../components/Loader';
 import styles from '../styles/characterDetails.module.css';
 import Thumb from '../components/Thumb';
+import RouteError from '../components/RouteError';
 export const Route = createFileRoute('/characters/$id')({
   loader: ({ params, abortController }) => {
     const id = Number(params.id);
@@ -11,7 +12,7 @@ export const Route = createFileRoute('/characters/$id')({
   },
   component: CharacterDetails,
   pendingComponent: Loader,
-  errorComponent: ErrorComponent,
+  errorComponent: RouteError,
 });
 
 function CharacterDetails() {

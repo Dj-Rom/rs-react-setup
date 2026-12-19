@@ -179,3 +179,11 @@
 - **Decision & justification:** Student confirmed creating a new Netlify project for Task 2 so Task 1's live deploy stays untouched.
 - **Concepts explained:** Why `netlify.toml` is needed so Netlify runs `pnpm build` and publishes `dist/` (instead of publishing raw source root `index.html`), and verifying SPA fallback redirects on live nested URLs.
 - **TODO:** Open Pull Request from `routing_Dj-Rom` into `routing` (never `main`) with live link `https://rs-react-routing-dj-rom.netlify.app`.
+
+## 2026-12-19 — Added custom `RouteError` component with Retry/navigation and redeployed
+
+- **Did:** Student created `src/components/RouteError.tsx`, `src/styles/routeError.module.css`, `src/test/RouteError.test.tsx`, and `src/test/RouteError.thrown.test.tsx`, and wired `errorComponent: RouteError` into `__root.tsx`, `characters.tsx`, and `characters.$id.tsx`. Verified `tsc --noEmit` (0 errors), `pnpm lint` (0 errors), `pnpm format` (clean), `pnpm coverage` (14/14 files, 61/61 tests passed; 93.75% statements, 93.9% branches, 88.88% functions, 93.42% lines), `pnpm e2e` (17/17 passed), and redeployed `https://rs-react-routing-dj-rom.netlify.app`.
+- **Options considered:** Custom styled `RouteError` with `reset()` + `router.invalidate()` Retry button and back/catalog navigation vs TanStack Router's default `ErrorComponent`.
+- **Decision & justification:** Student replaced the default error view after seeing a live `Failed to fetch` on Netlify with no way to retry or navigate back.
+- **Concepts explained:** Using `ErrorComponentProps` (`error`, `reset`) and `useRouter().invalidate()` to retry a route loader without a full page reload, while still rendering `error.message` for users and tests.
+- **TODO:** Open Pull Request from `routing_Dj-Rom` into `routing` (never `main`) with live link `https://rs-react-routing-dj-rom.netlify.app`.

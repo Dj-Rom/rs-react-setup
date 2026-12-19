@@ -1,4 +1,4 @@
-import { createFileRoute, ErrorComponent, Link, Outlet } from '@tanstack/react-router';
+import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
 import { fetchCharacters } from '../api/characters';
 import Loader from '../components/Loader';
 import styles from '../styles/character.module.css';
@@ -6,6 +6,7 @@ import Thumb from '../components/Thumb';
 import SearchForm from '../components/SearchForm';
 import Pagination from '../components/Pagination';
 import type { CharactersSearch } from '../types/types';
+import RouteError from '../components/RouteError';
 
 export const Route = createFileRoute('/characters')({
   validateSearch: (raw: Record<string, unknown>): CharactersSearch => {
@@ -21,7 +22,7 @@ export const Route = createFileRoute('/characters')({
     fetchCharacters({ page: deps.page, name: deps.search }, abortController.signal),
   component: CharactersPage,
   pendingComponent: Loader,
-  errorComponent: ErrorComponent,
+  errorComponent: RouteError,
 });
 
 function CharactersPage() {

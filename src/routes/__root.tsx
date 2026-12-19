@@ -1,11 +1,12 @@
-import { createRootRoute, ErrorComponent, Link, Outlet } from '@tanstack/react-router';
+import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
 import Loader from '../components/Loader';
 import styles from '../styles/root.module.css';
+import RouteError from '../components/RouteError';
 
 export const Route = createRootRoute({
   component: RootLayout,
   pendingComponent: Loader,
-  errorComponent: ErrorComponent,
+  errorComponent: RouteError,
   notFoundComponent: NotFound,
 });
 
