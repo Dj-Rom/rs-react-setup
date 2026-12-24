@@ -31,3 +31,6 @@ playwright-report
 test-results
 # Playwright MCP output (screenshots, traces)
 /.playwright-mcp
+
+# Netlify CLI local site link (machine-specific)
+.netlify
