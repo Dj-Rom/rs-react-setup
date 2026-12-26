@@ -16,16 +16,17 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { Provider } from 'react-redux';
-import { store } from './redux/store.ts';
+import { store } from './store';
+import './styles/global.css';
+
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
   throw new Error('Root element #root was not found in index.html');
 }
-
 createRoot(rootElement).render(
-  <Provider store={store}>
-    <StrictMode>
+  <StrictMode>
+    <Provider store={store}>
       <App />
-    </StrictMode>
-  </Provider>,
+    </Provider>
+  </StrictMode>,
 );

@@ -1,0 +1,44 @@
+.filterButton {
+  position: sticky;
+  top: 10px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
+  z-index: 2000;
+}
+
+.filterButton:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.filterButton:active {
+  transform: scale(0.97);
+}
+
+.filterButton:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
