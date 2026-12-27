@@ -8,12 +8,12 @@
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: #222;
+  color: var(--text-color);
   cursor: pointer;
 }
 
 .basket:hover {
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--hover-bg);
 }
 
 .badge {

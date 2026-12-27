@@ -9,9 +9,9 @@
   height: 72px;
   padding: 0 24px;
   box-sizing: border-box;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 10px var(--shadow-color);
 }
 
 .headerBasket a {
@@ -22,7 +22,6 @@
   width: 144px;
   height: 44px;
   border-radius: 12px;
-  color: #0f172a;
   text-decoration: none;
   transition: background-color 0.15s ease;
   background-color: #077cf1;
@@ -31,6 +30,6 @@
 }
 
 .headerBasket a:hover {
-  background-color: #f1f5f9;
+  background-color: var(--hover-bg);
   color: #077cf1;
 }

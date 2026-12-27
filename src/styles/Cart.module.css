@@ -1,17 +1,19 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: var(--card-bg, #fff);
+  background: var(--card-bg);
+  color: var(--text-color);
   max-width: 280px;
 }
 .inBasket {
   margin: 0;
   font-size: 0.875rem;
-  color: #2e7d32;
+  color: var(--success-text);
 }
 .title {
   margin: 0;
@@ -23,13 +25,13 @@
   margin: 0;
   font-size: 0.875rem;
   font-weight: 400;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .description {
   margin: 0;
   font-size: 0.9rem;
-  color: #333;
+  color: var(--text-secondary);
 }
 
 .priceRow {
@@ -47,10 +49,7 @@
 
 .currency {
   font-size: 0.875rem;
-  color: #666;
-}
-.card {
-  position: relative;
+  color: var(--text-muted);
 }
 
 .favorite {
@@ -59,10 +58,10 @@
   right: 0.5rem;
   width: 36px;
   height: 36px;
-  border: none;
+  border: 1px solid var(--border-color);
   border-radius: 50%;
-  background: white;
-  color: #888;
+  background: var(--card-bg);
+  color: var(--text-muted);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
@@ -85,12 +84,12 @@
   padding: 0.6rem;
   border: none;
   border-radius: 6px;
-  background: #222;
-  color: #fff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   font-weight: 600;
   cursor: pointer;
 }
 
 .buy:hover {
-  background: #444;
+  background: var(--btn-primary-hover);
 }

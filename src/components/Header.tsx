@@ -2,6 +2,7 @@ import { BasketIcon } from './BasketIcon';
 import { FilterFavorite } from './FilterFavorite';
 import { SelectCategory } from './SelectCategory';
 import styles from '../styles/Header.module.css';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 export function Header() {
   return (
@@ -10,7 +11,10 @@ export function Header() {
         <SelectCategory />
         <FilterFavorite />
       </div>
-      <BasketIcon />
+      <div className={styles.actions}>
+        <ThemeSwitcher />
+        <BasketIcon />
+      </div>
     </header>
   );
 }
