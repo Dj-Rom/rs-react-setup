@@ -6,9 +6,5 @@ export const Route = createFileRoute('/')({
 });
 
 function RouteComponent() {
-  return (
-    <>
-      <ProductList />
-    </>
-  );
+  return <ProductList />;
 }

@@ -26,7 +26,7 @@ export const cartSlice = createSlice({
         state.items = state.items.filter((item) => item.id !== id);
         return;
       }
-      const item = state.items.find((item) => item.id === id);
+      const item = state.items.find((entry) => entry.id === id);
       if (item) {
         item.quantity = quantity;
       }

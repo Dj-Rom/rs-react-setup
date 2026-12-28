@@ -90,3 +90,23 @@
 - **Decision & justification:** Implemented the student's logged React Context + CSS custom properties design (persisted in `localStorage` with `prefers-color-scheme` fallback, toggle left of `BasketIcon`).
 - **Concepts explained:** `createContext` / `useContext` under the hood, `STORAGE_KEY`, why `window.matchMedia` is read-only Browser API (not DOM manipulation), `useState(lazyFn)`, `useCallback` and `useMemo` reference stability, `useTheme` custom hook with type narrowing, and `color-scheme` + CSS custom properties for whole-app theming.
 - **TODO:** Confirm whether `ThemeSwitcher` icons stay as current-state or flip sun/moon; complete Feature 8 (unit tests decision & implementation) and Feature 9 (Playwright E2E decision & implementation).
+
+## 2026-12-28 — Unit testing strategy decision (Feature 8)
+
+- **Did:** Recorded the student's Feature 8 unit-testing strategy (Vitest + RTL) before writing tests.
+- **Options considered:** Separating pure store tests + RTL component tests vs UI-only tests; isolating Redux state via per-test `createTestStore` vs resetting the shared `store` and `localStorage` after each test; testing `ThemeContext` through `ThemeProvider` + `ThemeSwitcher` (+ error outside provider) vs `renderHook` + mock; using small `preloadedState` fixtures vs real local `src/data/products.json`. Reading: `docs/README.md` (Vitest and React Testing Library links).
+- **Decision & justification:**
+  - Store vs components: separate store logic tests and RTL component tests — in the student's words: components handle JSX while the store handles data and state logic.
+  - Store isolation: shared `store` with state and `localStorage` reset after each test — in the student's words: no need to create extra store helpers when resetting store state and `localStorage` after each test keeps things simple and optimal.
+  - Product data: real `src/data/products.json` — in the student's words: because it is stable.
+  - `ThemeContext`: test `ThemeProvider` together with `ThemeSwitcher` (student picked this approach; one-line justification still owed).
+- **Concepts explained:** Vitest as a test runner (not just mocks), React Testing Library (behavior-based testing via accessible roles + `userEvent`), store state leakage between tests, `createTestStore`, `preloadedState`, and `renderHook`.
+- **TODO:** Write unit tests in small steps: (1) `ThemeContext` + `ThemeSwitcher`, (2) store slices, selectors, and `persist.ts` (adding reset actions for `favorites`/`filters`), (3) UI components, (4) verify `pnpm coverage` passes thresholds.
+
+## 2026-12-28 — Implemented unit and component tests (Feature 8)
+
+- **Did:** Student implemented 22 test suites across `src/test/store/` (`cartSlice`, `favoritesSlice`, `filtersSlice`, `productsSlice`, `selectors`, `persist`), `src/test/context/` (`ThemeContext`), `src/test/routes/` (`__root`, `index`, `basket`), and `src/test/components/` (all 12 components), plus cleaned up `no-shadow` in `src/store/cartSlice.ts` and the useless fragment in `src/routes/index.tsx`. Verified 23 test files / 73 tests passing (`96.33%` statements, `92.39%` branches, `100%` functions, `95.80%` lines), `pnpm lint` (0 errors, 0 warnings), and `tsc --noEmit` (0 errors).
+- **Options considered:** Logged in prior entry (`Unit testing strategy decision`).
+- **Decision & justification:** Implemented the student's chosen strategy (separate store and component tests, shared `store` reset between tests, real `products.json`, `ThemeProvider` tested via `ThemeSwitcher`).
+- **Concepts explained:** `userEvent` vs `fireEvent`, `screen` queries, relative path resolution in `vi.mock`, `toggleFavorite` append ordering in `favoritesSlice`, and why `store.dispatch` in `afterEach` before RTL `cleanup()` triggers React `act(...)` warnings.
+- **TODO:** Complete the Feature 9 Playwright E2E scope & structure decision and implement E2E specs in `e2e/`, reconcile open justifications in `CHANGELOG.md`, and deploy the app.
