@@ -118,3 +118,10 @@
 - **Decision & justification:** Student chose **3 feature-focused spec files** (`theme.spec.ts`, `basket.spec.ts`, `shop.spec.ts`) with **inline role-based locators** (`page.getByRole(...)`) covering all required journeys plus category/favorites filters — in the student's words: tests are small so inline locators are simpler than creating extra helper files/folders, and E2E verifies user-visible behavior directly.
 - **Concepts explained:** Why `locator.count()` does not auto-wait in Playwright (causing a race after `page.goto('/')` before lazy route mounting) and fixing it with `await expect(cards.first()).toBeVisible()`.
 - **TODO:** Optionally add `await expect(cards.first()).toBeVisible()` in the first test of `e2e/shop.spec.ts` for CI stability; commit Feature 9, run full pre-deploy audit against `docs/TASK.md` (including reconciling open justifications in `CHANGELOG.md`), configure Netlify SPA routing (`netlify.toml`), deploy to a new Netlify site, and open PR into `state-management`.
+
+## 2026-12-28 — Deployed to Netlify
+
+- **Did:** Added `netlify.toml` (with JSON schema, `pnpm build`, `dist`, and SPA `/* -> /index.html 200` redirect) and `public/_redirects`. Created a new Netlify site `rs-react-state-management-dj-rom` (`0c2634d0-bd3c-499d-8641-235f8d8bb8af`, leaving Task 1 and Task 2 sites untouched) and deployed (`deployId: 6b32651e80095963df544ef0`). Verified HTTP 200 on `/`, `/basket`, and `/assets/index-rat_XnR3.js`.
+- **Options considered:** New Netlify site for Task 3 vs reusing Task 1 / Task 2 sites.
+- **Decision & justification:** New Netlify site `https://rs-react-state-management-dj-rom.netlify.app` so previous course submissions remain live and unchanged.
+- **TODO:** Check GitHub Actions CI run for green status; optionally add the remaining one-line justifications (`products.json`, store shape, persistence, testing `ThemeContext` via `ThemeSwitcher`); open PR from `state-management_Dj_Rom` into `state-management` (never `main`) with the live URL.
