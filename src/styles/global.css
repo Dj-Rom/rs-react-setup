@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light;
+  --bg: #f1f5f9;
+  --header-bg: #ffffff;
+  --card-bg: #ffffff;
+  --surface-subtle: #f8fafc;
+  --hover-bg: #f1f5f9;
+  --text: #0f172a;
+  --text-color: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --shadow-color: rgba(15, 23, 42, 0.08);
+  --btn-primary-bg: #0f172a;
+  --btn-primary-hover: #334155;
+  --btn-primary-text: #ffffff;
+  --success-text: #15803d;
+  --danger-hover-bg: #ffe4e6;
+  --danger-hover-text: #e11d48;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --header-bg: #1e293b;
+  --card-bg: #1e293b;
+  --surface-subtle: #0f172a;
+  --hover-bg: #334155;
+  --text: #f8fafc;
+  --text-color: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --border-strong: #475569;
+  --shadow-color: rgba(2, 6, 23, 0.45);
+  --btn-primary-bg: #3b82f6;
+  --btn-primary-hover: #2563eb;
+  --btn-primary-text: #ffffff;
+  --success-text: #4ade80;
+  --danger-hover-bg: rgba(225, 29, 72, 0.2);
+  --danger-hover-text: #fb7185;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}

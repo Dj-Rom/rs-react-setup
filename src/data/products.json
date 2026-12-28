@@ -1,0 +1,102 @@
+[
+  {
+    "id": "book-01",
+    "title": "Map of the Foggy Coast",
+    "author": "Elina Vargo",
+    "category": "Adventure",
+    "price": 12.99,
+    "currency": "GBP",
+    "image": "../assets/images/book-01.jpeg",
+    "description": "A journey along the northern shore, where every map hides someone's secret."
+  },
+  {
+    "id": "book-02",
+    "title": "Letters from the Gardener's House",
+    "author": "Thomas Renville",
+    "category": "Novel",
+    "price": 9.5,
+    "currency": "GBP",
+    "image": "/images/book-02.jpeg",
+    "description": "A family story told through letters that were never sent."
+  },
+  {
+    "id": "book-03",
+    "title": "The Clocks That Counted Rain",
+    "author": "Mira Sokolova",
+    "category": "Fantasy",
+    "price": 14,
+    "currency": "GBP",
+    "image": "/images/book-03.jpeg",
+    "description": "A city that measures time by rainfall, and a clockmaker who gets it all wrong."
+  },
+  {
+    "id": "book-04",
+    "title": "The Library's Last Catalogue",
+    "author": "David Crowe",
+    "category": "Mystery",
+    "price": 11.25,
+    "currency": "GBP",
+    "image": "/images/book-04.jpeg",
+    "description": "A librarian finds an entry in an old catalogue that should not exist."
+  },
+  {
+    "id": "book-05",
+    "title": "Coffee on the Second Floor",
+    "author": "Irina Belova",
+    "category": "Novel",
+    "price": 10.5,
+    "currency": "GBP",
+    "image": "/images/book-05.jpeg",
+    "description": "A small café becomes a meeting place for strangers who keep coming back."
+  },
+  {
+    "id": "book-06",
+    "title": "The Art of the Short Letter",
+    "author": "Leo Marlowe",
+    "category": "Non-fiction",
+    "price": 16.99,
+    "currency": "GBP",
+    "image": "/images/book-06.jpeg",
+    "description": "A practical guide to saying a lot in just a few lines."
+  },
+  {
+    "id": "book-07",
+    "title": "Stars Above the Pier",
+    "author": "Anna Kowalski",
+    "category": "Novel",
+    "price": 8.75,
+    "currency": "GBP",
+    "image": "/images/book-07.jpeg",
+    "description": "Two sisters, an old lighthouse, and one summer that changes everything."
+  },
+  {
+    "id": "book-08",
+    "title": "A Guide to the Night Streets",
+    "author": "Hans Lemke",
+    "category": "Adventure",
+    "price": 13.5,
+    "currency": "GBP",
+    "image": "/images/book-08.jpeg",
+    "description": "Walks through the city after midnight, with an unexpected story on every corner."
+  },
+  {
+    "id": "book-09",
+    "title": "The Quiet Age of Ink",
+    "author": "Olga Wright",
+    "category": "History",
+    "price": 18,
+    "currency": "GBP",
+    "image": "/images/book-09.jpeg",
+    "description": "How the printing press changed the lives of ordinary people."
+  },
+  {
+    "id": "book-10",
+    "title": "The Garden That Remembered Names",
+    "author": "Peter Lang",
+    "category": "Fantasy",
+    "price": 15.25,
+    "currency": "GBP",
+    "image": "/images/book-10.jpeg",
+    "description": "An old garden where every plant keeps the name of its owner."
+  }
+]

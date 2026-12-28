@@ -1,0 +1,59 @@
+.track {
+  position: relative;
+  width: 68px;
+  height: 34px;
+  border: none;
+  border-radius: 17px;
+  background: #8ecdf7;
+  cursor: pointer;
+  transition: background 0.4s;
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    10px 12px #fff,
+    18px 2px #fff;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffd43b;
+  box-shadow: 0 0 10px #ffd43b;
+  transition:
+    transform 0.4s cubic-bezier(0.68, -0.4, 0.27, 1.4),
+    box-shadow 0.4s;
+}
+
+.track[aria-checked='true'] {
+  background: #1f2547;
+}
+
+.track[aria-checked='true']::before {
+  opacity: 1;
+}
+
+.track[aria-checked='true'] .knob {
+  transform: translateX(34px) rotate(-30deg);
+  background: transparent;
+  box-shadow: inset -8px -3px 0 #f1f3f5;
+}
+
+.track:focus-visible {
+  outline: 2px solid #4c6ef5;
+  outline-offset: 3px;
+}
